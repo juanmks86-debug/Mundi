@@ -102,7 +102,7 @@
 .mundi-home{background:#fff;min-height:100vh;padding-bottom:30px}
 .mundi-home-top{position:sticky;top:0;z-index:24;background:radial-gradient(ellipse at 12% 35%,#a51a1a 0,transparent 38%),linear-gradient(155deg,#790707 0%,#a90808 48%,#780505 100%);padding:19px max(5vw,22px) 17px;border-radius:0 0 25px 25px;transition:background .25s,padding .25s,box-shadow .25s;box-shadow:0 5px 18px #3d05052b;overflow:hidden}
 .mundi-home-top:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.13;background:radial-gradient(circle at 8% 80%,#ff7777 0 2px,transparent 3px),radial-gradient(circle at 82% 18%,#ffb0a0 0 1px,transparent 2px);background-size:34px 34px,27px 27px}
-.mundi-home-top.is-compact{background:linear-gradient(180deg,#ffe4a3,#ffd05a 70%,#ffc33d);padding-top:12px;padding-bottom:14px;border-radius:0 0 22px 22px;box-shadow:0 4px 16px #9a6a1c30}
+.mundi-home-top.is-compact{background:radial-gradient(ellipse at 12% 35%,#a51a1a 0,transparent 38%),linear-gradient(155deg,#790707 0%,#a90808 48%,#780505 100%);padding-top:12px;padding-bottom:14px;border-radius:0 0 22px 22px;box-shadow:0 4px 16px #3d05052b}
 .mundi-topline{position:relative;z-index:1;max-width:1120px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .mundi-location,.mundi-top-actions button{border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800}
 .mundi-location-chevron{transform:rotate(90deg);opacity:.95}
