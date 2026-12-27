@@ -221,3 +221,47 @@
  .map-filter-accordion>.map-filter-trigger:first-child{width:40px;min-width:40px}
  .map-open-filter{font-size:10px}
 }
+
+
+/* Pulido visual del encabezado de Inicio */
+.mundi-home-top{padding-top:17px;padding-bottom:18px}
+.mundi-topline{margin-bottom:15px;min-height:42px}
+.mundi-location{gap:10px;padding:0 8px 0 0;text-align:left;min-width:0}
+.mundi-location-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:13px;background:#ffffff20;border:1px solid #ffffff2b;color:#fff}
+.mundi-location-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mundi-location-copy small{font-size:8px;line-height:1;letter-spacing:1.25px;font-weight:800;color:#ffffffb8}
+.mundi-location-copy strong{font-size:14px;line-height:1.2;font-weight:800;color:#fff;white-space:nowrap}
+.mundi-location-chevron{margin-left:1px;opacity:.8;transition:transform .2s}
+.mundi-location:hover .mundi-location-chevron{transform:rotate(90deg) translateX(2px)}
+.mundi-top-actions{gap:9px}
+.mundi-top-actions button{width:42px;height:42px;padding:0;justify-content:center;border-radius:14px;background:#ffffff18;border:1px solid #ffffff30;color:#fff;transition:background .2s,transform .2s}
+.mundi-top-actions button:hover{background:#ffffff2c;transform:translateY(-1px)}
+.mundi-top-actions .mundi-notification-button i{width:7px;height:7px;right:9px;top:8px;border:1.5px solid #920909}
+.mundi-searchbar{height:58px;gap:13px;padding:0 18px;border:1px solid #ffffffa8;box-shadow:0 7px 20px #43000024;transition:box-shadow .2s,border-color .2s}
+.mundi-searchbar:focus-within{border-color:#ffe0a0;box-shadow:0 0 0 3px #ffffff28,0 8px 22px #4300002b}
+.mundi-searchbar>svg{width:21px;height:21px;stroke-width:2.2;color:#a09b92}
+.mundi-searchbar input{font-size:14px;font-weight:500}
+.mundi-searchbar input::placeholder{color:#99958d}
+.mundi-search-clear{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:0;border-radius:50%;background:#f3f0eb;color:#77736c}
+.mundi-home-top.is-compact .mundi-searchbar{height:52px}
+.mundi-home-top.is-compact .mundi-search-clear{background:#f4e8cc}
+@media(max-width:760px){
+ .mundi-home-top{padding:14px 16px 14px}
+ .mundi-topline{margin-bottom:13px;min-height:40px}
+ .mundi-location{gap:8px}
+ .mundi-location-icon{width:34px;height:34px;flex-basis:34px;border-radius:12px}
+ .mundi-location-copy small{font-size:7px;letter-spacing:1px}
+ .mundi-location-copy strong{font-size:13px}
+ .mundi-top-actions{gap:7px}
+ .mundi-top-actions button{width:39px;height:39px;border-radius:13px}
+ .mundi-searchbar{height:54px;padding:0 15px;gap:11px}
+ .mundi-searchbar input{font-size:13px}
+ .mundi-home-top.is-compact{padding-top:9px;padding-bottom:11px}
+ .mundi-home-top.is-compact .mundi-searchbar{height:49px}
+}
+@media(max-width:360px){
+ .mundi-location-icon{width:31px;height:31px;flex-basis:31px}
+ .mundi-location-copy strong{font-size:12px}
+ .mundi-top-actions button{width:36px;height:36px}
+ .mundi-searchbar{height:51px;padding-inline:13px}
+}
