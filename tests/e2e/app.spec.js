@@ -72,6 +72,7 @@ test('perfil permite editar y cerrar sesión', async ({ page }) => {
   await page.getByLabel('Nombre visible').fill('Usuario de prueba')
   await page.getByRole('button', { name: 'Guardar cambios' }).click()
   await expect(page.getByRole('heading', { name: 'Usuario de prueba' })).toBeVisible()
+  await page.getByRole('button', { name: 'Configuración' }).click()
   await page.getByRole('button', { name: /Cerrar sesión/ }).click()
   await expect(page).toHaveURL(/\/login$/)
 })
