@@ -1,0 +1,42 @@
+name: Pruebas funcionales y visuales MUNDI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright · Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias del proyecto
+        run: npm ci
+      - name: Instalar Playwright
+        run: npm install --no-save @playwright/test
+      - name: Instalar navegador Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar pruebas funcionales y de viewport
+        run: npx playwright test --project=chromium-desktop --project=chromium-mobile
+      - name: Publicar capturas e informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mundi-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
