@@ -320,3 +320,46 @@
  .bottom-nav .bottom-nav-item.map-tab .bottom-nav-icon{width:47px;height:47px;flex-basis:47px}
  .bottom-nav .bottom-nav-label{font-size:8px}
 }
+
+/* Microinteracciones: navegación, filtros, favoritos y Me gusta */
+@keyframes mundi-section-enter{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes mundi-pop-in{
+ from{opacity:0;transform:translateY(7px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes mundi-heart-pop{
+ 0%{transform:scale(.72)}
+ 55%{transform:scale(1.28)}
+ 100%{transform:scale(1)}
+}
+@keyframes mundi-like-burst{
+ 0%{transform:scale(.75) rotate(-10deg)}
+ 60%{transform:scale(1.3) rotate(7deg)}
+ 100%{transform:scale(1) rotate(0)}
+}
+.discovery-main>section:not(.map-page){animation:mundi-section-enter .32s cubic-bezier(.2,.7,.25,1) both}
+.map-filter-popover{transform-origin:top left;animation:mundi-pop-in .18s cubic-bezier(.2,.75,.25,1) both}
+.map-filter-trigger,.map-filter-popover button{transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.map-filter-trigger:active{transform:scale(.97)}
+.map-filter-popover button:active{transform:translateX(2px)}
+.favorite-button{transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.favorite-button:active{transform:scale(.88)}
+.favorite-button.is-favorite{background:#fff0ef;color:#e45e52;box-shadow:0 2px 9px #e45e5225}
+.favorite-button.is-favorite svg{animation:mundi-heart-pop .32s cubic-bezier(.2,.8,.3,1) both}
+.mundi-deal-image button{transition:transform .2s ease,color .2s ease,background .2s ease}
+.mundi-deal-image button:active{transform:scale(.88)}
+.mundi-deal-image button.saved{color:#e45e52;background:#fff0ef}
+.mundi-deal-image button.saved svg{animation:mundi-heart-pop .32s cubic-bezier(.2,.8,.3,1) both}
+.community-post-actions button{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.community-post-actions button:active{transform:scale(.96)}
+.community-post-actions button.liked{background:#fff3f1;border-color:#efb9b2;color:#df6557}
+.community-post-actions button.liked svg{animation:mundi-like-burst .36s cubic-bezier(.2,.8,.3,1) both}
+.bottom-nav .bottom-nav-item{transition:color .2s ease,background .2s ease,transform .2s ease}
+.bottom-nav .bottom-nav-item.active:not(.map-tab) .bottom-nav-icon{animation:mundi-pop-in .22s ease both}
+.mundi-home-top,.mundi-searchbar,.mundi-top-actions button{transition:background .22s ease,box-shadow .22s ease,border-color .22s ease,transform .22s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
