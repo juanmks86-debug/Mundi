@@ -23,6 +23,8 @@ const restaurants = [
 ]
 const nav = [{label:'Inicio',icon:HomeIcon},{label:'Comunidad',icon:Users},{label:'Mapa',icon:Map},{label:'Favoritos',icon:Heart},{label:'Perfil',icon:UserRound}]
 const photo=(id,w=720)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85'
+const categoryAliases={'Bodegones':'Comida casera','Pizzerías':'Pizza','Parrillas':'Parrilla'}
+const readDemoStorage=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}}
 const homeCategories=[['Cerca mío','📍'],['Hamburguesas','🍔'],['Bodegones','🍽️'],['Pizzerías','🍕'],['Restaurantes','🍴'],['Parrillas','🥩'],['Milanesas','🍗'],['Comida rápida','🍟'],['Pastas','🍝']]
 const hotDeals=[['Hamburguesa completa + bebida','Mordisco Urbano','$ 8.500','$ 12.000','-29%','02:14:36','photo-1568901346375-23c9450c58cd'],['Pizza grande especial','Masa Madre','$ 11.000','$ 15.000','-27%','01:48:20','photo-1579751626657-72bc17010498'],['Milanesa con guarnición','La Bonanza','$ 9.900','$ 13.000','-24%','03:05:10','photo-1544025162-d76694265947']]
 const recDeals=[['Milanesa napolitana','La Bonanza','$ 9.500','$ 15.800','-40%','photo-1544025162-d76694265947'],['Pizza especial para compartir','Masa Madre','$ 8.900','$ 13.700','-35%','photo-1579751626657-72bc17010498'],['Parrillada para dos','Parrilla del Valle','$ 18.000','$ 24.000','-25%','photo-1544025162-d76694265947']]
@@ -31,9 +33,9 @@ const initialPosts=[{id:1,name:'Alejandra G.',handle:'@alegutz',minutes:'9 min',
 export default function Home() {
  const [query,setQuery]=useState('')
  const [category,setCategory]=useState('Todos')
- const [favorites,setFavorites]=useState(()=>{try{return JSON.parse(localStorage.getItem('mundi-favorites')||'[]')}catch{return []}})
+ const [favorites,setFavorites]=useState(()=>readDemoStorage('mundi-favorites',[]))
  const [favoriteView,setFavoriteView]=useState('categorias')
- const [favoriteLists,setFavoriteLists]=useState(()=>{try{return JSON.parse(localStorage.getItem('mundi-favorite-lists')||'[]')}catch{return []}})
+ const [favoriteLists,setFavoriteLists]=useState(()=>readDemoStorage('mundi-favorite-lists',[]))
  const [createListOpen,setCreateListOpen]=useState(false)
  const [newListName,setNewListName]=useState('')
  const [active,setActive]=useState('Inicio')
@@ -46,14 +48,18 @@ export default function Home() {
  useEffect(()=>{const onScroll=()=>setHeaderCompact(window.scrollY>180);window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[])
  useEffect(()=>{localStorage.setItem('mundi-favorites',JSON.stringify(favorites))},[favorites])
  useEffect(()=>{localStorage.setItem('mundi-favorite-lists',JSON.stringify(favoriteLists))},[favoriteLists])
+ useEffect(()=>{localStorage.setItem('mundi-community-posts',JSON.stringify(posts))},[posts])
+ useEffect(()=>{localStorage.setItem('mundi-community-following',JSON.stringify(following))},[following])
+ useEffect(()=>{localStorage.setItem('mundi-community-liked',JSON.stringify(liked))},[liked])
+ useEffect(()=>{localStorage.setItem('mundi-community-comments',JSON.stringify(comments))},[comments])
  const [notice,setNotice]=useState('')
  const [showAll,setShowAll]=useState(false)
- const [posts,setPosts]=useState(initialPosts)
- const [following,setFollowing]=useState([])
- const [liked,setLiked]=useState([])
+ const [posts,setPosts]=useState(()=>readDemoStorage('mundi-community-posts',initialPosts))
+ const [following,setFollowing]=useState(()=>readDemoStorage('mundi-community-following',[]))
+ const [liked,setLiked]=useState(()=>readDemoStorage('mundi-community-liked',[]))
  const [commentOpen,setCommentOpen]=useState([])
  const [commentText,setCommentText]=useState('')
- const [comments,setComments]=useState({})
+ const [comments,setComments]=useState(()=>readDemoStorage('mundi-community-comments',{}))
  const [composerOpen,setComposerOpen]=useState(false)
  const [postText,setPostText]=useState('')
  const [postRating,setPostRating]=useState(5)
@@ -61,7 +67,6 @@ export default function Home() {
  const navigate=useNavigate()
  const user=sessionStorage.getItem('mundi-demo-user')
  const displayName=sessionStorage.getItem('mundi-demo-name') || (user ? user.split('@')[0] : 'Invitado')
- const categoryAliases={'Bodegones':'Comida casera','Pizzerías':'Pizza','Parrillas':'Parrilla'}
  const filtered=useMemo(()=>restaurants.filter(r=>{const selected=categoryAliases[category]||category;const haystack=(r.name+' '+r.type+' '+r.category).toLowerCase();const matchesCategory=category==='Todos'||category==='Cerca mío'||category==='Restaurantes'||(category==='Milanesas'?haystack.includes('milanesa'):(category==='Pastas'?haystack.includes('pasta'):r.category===selected||r.type.toLowerCase().includes(selected.toLowerCase())));const term=query.trim().toLowerCase();return matchesCategory&&(!term||r.name.toLowerCase().includes(term)||r.type.toLowerCase().includes(term)||r.address.toLowerCase().includes(term))}),[category,query])
  function toggleFavorite(id){setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}
  function selectNav(label){setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
