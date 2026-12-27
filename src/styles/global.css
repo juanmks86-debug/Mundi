@@ -408,3 +408,30 @@
 .mundi-stickybar .mundi-searchbar{flex:1;margin:0}
 .mundi-stickybar>button{border:0;background:none;color:#222;display:grid;place-items:center}
 .discovery-main:has(>.mundi-home){padding:0;max-width:1120px}
+
+/* Carrito, perfil y configuración */
+.discovery-main:has(>.acc-page),.discovery-main:has(>.profile-page){padding:0}
+.acc-page{max-width:640px;margin:auto;padding:20px 20px 30px;color:#2a2725}
+.acc-page button,.acc-cover button{cursor:pointer}
+.acc-back{width:48px;height:48px;border:0;border-radius:50%;background:#f3f2f0;display:grid;place-items:center}
+.acc-page>h1{font:900 30px Manrope,sans-serif;margin:30px 0 20px}
+.acc-empty,.acc-cart h3{text-align:center}.acc-empty{padding:45px 0}.acc-empty>span{font-size:120px}.acc-empty h2{margin:15px 0 6px;font-size:22px}.acc-empty p{color:#777}
+.acc-card{border:1px solid #e8e6e3;border-radius:14px;background:#fff;margin-top:12px;overflow:hidden}
+.acc-card button{width:100%;display:flex;align-items:center;gap:14px;padding:14px;border:0;border-bottom:1px solid #eee;background:none;font-size:15px;font-weight:700;color:#44413e;text-align:left}
+.acc-card button:last-child{border:0}.acc-card i{width:44px;height:44px;border-radius:10px;background:#f5f4f2;display:grid;place-items:center;font-style:normal;font-size:22px}
+.acc-card button>svg:last-child{margin-left:auto;color:#888}.acc-card button.danger{color:#c8350c}
+.acc-page h4{margin:28px 0 0;font-size:13px}
+.acc-invite{display:flex;justify-content:space-between;align-items:center;background:#f5f4f2;border-radius:14px;padding:20px;color:#b97a00}
+.acc-invite strong{display:block;color:#2a2725;margin-bottom:8px}.acc-invite button{border:0;background:none;padding:0;color:#b97a00;font-weight:800}
+.acc-version{text-align:center;color:#777;font-size:12px}.acc-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:40}
+.acc-cover{position:relative;height:200px;background:linear-gradient(110deg,#ffc52e,#ff8a0c);display:flex;align-items:flex-end;justify-content:center}
+.acc-cover>span{font-size:clamp(40px,11vw,62px);margin-bottom:45px;white-space:nowrap}
+.acc-cover button{border:0;border-radius:30px;background:#fff;height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+.acc-cover .acc-support{position:absolute;left:18px;top:18px;padding:0 20px}.acc-cover>div{position:absolute;right:18px;top:18px;display:flex;gap:10px}
+.acc-profile{text-align:center;padding-top:0}.acc-profile>h1{margin:10px 0 2px;font-size:24px}.acc-profile>p{color:#666;margin:3px}
+.acc-avatar{position:relative;width:108px;height:108px;margin:-54px auto 0;border-radius:50%;border:5px solid #fff;background:#fff1cf;display:grid;place-items:center;font:900 46px Manrope,sans-serif;color:#d98a00}
+.acc-follow,.acc-actions{display:flex;border:1px solid #ddd;border-radius:12px;margin-top:20px}
+.acc-follow span{flex:1;padding:16px;color:#777}.acc-follow span+span{border-left:1px solid #ddd}.acc-follow b{color:#c17c00}
+.acc-savings{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fbfaf8;border:1px solid #f0eeea;border-radius:16px;padding:18px 24px;margin-top:24px}
+.acc-savings small,.acc-savings strong,.acc-savings span{display:block}.acc-savings strong{font-size:34px;color:#f7a823}.acc-savings i{font-size:62px;font-style:normal}
+.acc-actions{margin-top:12px}.acc-actions button{flex:1;border:0;background:none;padding:14px 4px;font-weight:800;font-size:13px}.acc-actions button+button{border-left:1px solid #ddd}.acc-actions i{display:block;font-size:30px;font-style:normal;margin-bottom:6px}
