@@ -180,3 +180,44 @@
  .mundi-place-card{flex-basis:min(65vw,235px)}.mundi-place-card>img{height:190px}.mundi-flash-card{flex-basis:min(65vw,235px);height:290px}
 }
 @media(max-width:390px){.mundi-hero-banner{height:195px}.mundi-hero-copy strong{font-size:23px}.mundi-hero-food{width:49%}.mundi-category-row button{flex-basis:76px}.mundi-category-row button span{width:68px;height:68px}.mundi-promo-card{flex-basis:185px;height:225px}.mundi-rewards>span{font-size:42px}}
+
+/* Mapa MUNDI: mapa completo con controles flotantes inspirados en la referencia */
+.map-discovery-main{max-width:none!important;margin:0!important;padding:0!important;min-height:calc(100svh - 70px);height:calc(100svh - 70px);overflow:hidden}
+.map-fullscreen{position:relative;width:100%;height:100%;min-height:calc(100svh - 70px);max-width:none;margin:0;padding:0;overflow:hidden;background:#e9e6dd}
+.map-canvas{position:absolute;inset:0;background:#e8e5db}
+.map-canvas iframe{display:block;width:100%;height:100%;border:0}
+.map-expand-link{position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#333;box-shadow:0 3px 14px #0003}
+.map-overlay-controls{position:absolute;z-index:5;top:16px;left:0;right:0;padding:0 clamp(14px,5vw,44px);pointer-events:none}
+.map-searchbox{pointer-events:auto;height:58px;width:100%;max-width:900px;margin:0 auto 12px;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:32px;background:#fff;border:1px solid #e8e5df;box-shadow:0 3px 14px #34291c22;color:#888}
+.map-searchbox>svg{flex:0 0 auto}.map-searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#333;font-size:16px}.map-searchbox input::placeholder{color:#898780}.map-searchbox button{border:0;background:transparent;color:#777;display:grid;place-items:center}
+.map-filter-accordion{pointer-events:auto;display:flex;align-items:center;gap:9px;max-width:900px;margin:0 auto;overflow:visible}
+.map-filter-wrap{position:relative}
+.map-filter-trigger{height:48px;min-width:48px;padding:0 17px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #e7e3dc;border-radius:28px;background:#fff;color:#302f2b;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 10px #34291c1b}
+.map-filter-trigger>svg:last-child{transform:rotate(90deg);color:#6f6d66}
+.map-filter-trigger.selected{border-color:#e5a33b;background:#fff8e9;color:#9b6512}
+.map-filter-accordion>.map-filter-trigger:first-child{width:48px;padding:0}
+.map-filter-accordion>.map-filter-trigger:first-child>svg:last-child{transform:none}
+.map-open-filter{margin-left:auto}
+.map-filter-popover{position:absolute;top:56px;left:0;min-width:195px;max-height: min(55svh,360px);overflow:auto;padding:7px;border:1px solid #eee9df;border-radius:15px;background:#fff;box-shadow:0 10px 30px #251b1328;display:grid;gap:2px;z-index:10}
+.map-filter-popover button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:#48463f;font-size:13px;font-weight:600}
+.map-filter-popover button.chosen,.map-filter-popover button:hover{background:#fff1d3;color:#9c6411}
+.map-filter-feedback{pointer-events:auto;width:max-content;max-width:100%;margin:9px auto 0;padding:9px 13px;border-radius:20px;background:#fff;color:#8c641e;font-size:11px;font-weight:700;box-shadow:0 2px 10px #34291c1b}
+@media(max-width:760px){
+ .map-discovery-main{height:calc(100svh - 70px);min-height:calc(100svh - 70px)}
+ .map-fullscreen{min-height:calc(100svh - 70px)}
+ .map-overlay-controls{top:12px;padding:0 14px}
+ .map-searchbox{height:56px;margin-bottom:10px;padding:0 16px;gap:12px}
+ .map-searchbox input{font-size:15px}
+ .map-filter-accordion{gap:7px;overflow:visible}
+ .map-filter-trigger{height:44px;padding:0 13px;font-size:12px;gap:6px}
+ .map-filter-accordion>.map-filter-trigger:first-child{width:44px;min-width:44px}
+ .map-open-filter{margin-left:0;flex:1}
+ .map-filter-popover{top:51px;min-width:165px}
+}
+@media(max-width:380px){
+ .map-overlay-controls{padding:0 9px}
+ .map-filter-accordion{gap:5px}
+ .map-filter-trigger{padding:0 9px;font-size:11px}
+ .map-filter-accordion>.map-filter-trigger:first-child{width:40px;min-width:40px}
+ .map-open-filter{font-size:10px}
+}
