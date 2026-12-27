@@ -61,8 +61,8 @@ export default function Home() {
  const navigate=useNavigate()
  const user=sessionStorage.getItem('mundi-demo-user')
  const displayName=sessionStorage.getItem('mundi-demo-name') || (user ? user.split('@')[0] : 'Invitado')
- const categoryAliases={'Cerca mío':null,'Restaurantes':null,'Bodegones':'Comida casera','Pizzerías':'Pizza','Parrillas':'Parrilla','Milanesas':'Comida casera','Comida rápida':'Comida rápida','Pastas':'Pastas'}
- const filtered=useMemo(()=>restaurants.filter(r=>{const selected=categoryAliases[category]??category;const matchesCategory=!selected||r.category===selected||r.type.toLowerCase().includes(selected.toLowerCase());const term=query.trim().toLowerCase();return matchesCategory&&(!term||r.name.toLowerCase().includes(term)||r.type.toLowerCase().includes(term)||r.address.toLowerCase().includes(term))}),[category,query])
+ const categoryAliases={'Bodegones':'Comida casera','Pizzerías':'Pizza','Parrillas':'Parrilla'}
+ const filtered=useMemo(()=>restaurants.filter(r=>{const selected=categoryAliases[category]||category;const haystack=(r.name+' '+r.type+' '+r.category).toLowerCase();const matchesCategory=category==='Todos'||category==='Cerca mío'||category==='Restaurantes'||(category==='Milanesas'?haystack.includes('milanesa'):(category==='Pastas'?haystack.includes('pasta'):r.category===selected||r.type.toLowerCase().includes(selected.toLowerCase())));const term=query.trim().toLowerCase();return matchesCategory&&(!term||r.name.toLowerCase().includes(term)||r.type.toLowerCase().includes(term)||r.address.toLowerCase().includes(term))}),[category,query])
  function toggleFavorite(id){setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}
  function selectNav(label){setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
  const visibleRestaurants=showAll?filtered:filtered.slice(0,6)
