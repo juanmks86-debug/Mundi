@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 async function loginDemo(page) {
   await page.goto('/login')
   await page.getByLabel('Usuario').fill('@juanflores29776')
-  await page.getByLabel('Contraseña').fill('PatoFeliz12@')
+  await page.getByRole('textbox', { name: 'Contraseña' }).fill('PatoFeliz12@')
   await page.getByRole('button', { name: /Ingresar/ }).click()
   await expect(page).toHaveURL(/\/inicio$/)
 }
