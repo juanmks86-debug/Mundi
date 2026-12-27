@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router-dom'
-import { Compass, UserRound, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 
 function Navbar() {
   return (
