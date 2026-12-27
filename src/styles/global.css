@@ -366,3 +366,26 @@
 
 /* Resultados interactivos de búsqueda y categorías */
 .mundi-category-row button.category-selected span{background:#fff0e4;box-shadow:inset 0 0 0 2px #e87932}.mundi-category-row button.category-selected small{color:#cf6426}.mundi-search-results{margin:28px 0 12px;padding:20px;background:#fff;border:1px solid #f0e8df;border-radius:20px;scroll-margin-top:110px}.mundi-search-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.mundi-search-results-head span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#d87937}.mundi-search-results-head h2{font:800 20px/1.25 Manrope,sans-serif;margin:5px 0 0;color:#28231f}.mundi-search-results-head>button,.mundi-search-more{border:0;background:#fff1e6;color:#b85c24;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:800}.mundi-search-empty{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#8b8178;text-align:center}.mundi-search-empty strong{color:#39312b;font-size:15px}.mundi-search-empty span{font-size:13px}.mundi-search-more{display:block;margin:18px auto 0}@media(max-width:520px){.mundi-search-results{padding:15px 12px;margin-top:20px}.mundi-search-results-head{align-items:flex-start}.mundi-search-results-head h2{font-size:17px}.mundi-search-results-head>button{padding:9px 10px;font-size:11px;white-space:nowrap}}
+
+
+/* Categorías de Inicio: ilustraciones gastronómicas 3D en una hoja 3x3 */
+.mundi-category-row button span.mundi-category-icon{
+ width:90px;height:90px;flex:0 0 90px;border-radius:22px;
+ display:block;background-color:#fff4e3;
+ background-image:url('/images/mundi-categorias-3d.webp');
+ background-repeat:no-repeat;background-size:300% 300%;
+ background-position:calc(var(--category-x)*50%) calc(var(--category-y)*50%);
+ border:1px solid rgba(153,105,61,.1);
+ box-shadow:0 5px 14px rgba(83,57,35,.08);
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+.mundi-category-row button:hover span.mundi-category-icon{transform:translateY(-3px);box-shadow:0 9px 18px rgba(83,57,35,.13)}
+.mundi-category-row button.category-selected span.mundi-category-icon{
+ background-color:#fff0e4;box-shadow:inset 0 0 0 2px #e87932,0 5px 14px rgba(232,121,50,.14);border-color:#f4c39f
+}
+@media(max-width:760px){
+ .mundi-category-row button span.mundi-category-icon{width:76px;height:76px;flex-basis:76px;border-radius:20px}
+}
+@media(max-width:390px){
+ .mundi-category-row button span.mundi-category-icon{width:68px;height:68px;flex-basis:68px;border-radius:18px}
+}
