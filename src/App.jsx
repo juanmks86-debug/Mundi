@@ -5,6 +5,11 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import './styles/global.css'
 
+function ProtectedRoute({ children }) {
+  const authenticated = Boolean(sessionStorage.getItem('mundi-demo-user'))
+  return authenticated ? children : <Navigate to="/login" replace />
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -12,7 +17,7 @@ export default function App() {
         <Route path="/" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Register />} />
-        <Route path="/inicio" element={<Home />} />
+        <Route path="/inicio" element={<ProtectedRoute><Home /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
