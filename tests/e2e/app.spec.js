@@ -35,10 +35,11 @@ test('login demo y buscador encuentran locales', async ({ page }) => {
 
 test('favoritos se guardan y aparecen en su sección', async ({ page }) => {
   await loginDemo(page)
-  await page.getByRole('button', { name: 'Agregar a favoritos' }).first().click()
+  const laBonanzaCard = page.locator('.restaurant-card').filter({ hasText: 'La Bonanza Restaurante' }).first()
+  await laBonanzaCard.getByRole('button', { name: 'Agregar a favoritos' }).click()
   await page.getByRole('button', { name: 'Favoritos' }).click()
   await page.getByRole('button', { name: /Locales favoritos/ }).click()
-  await expect(page.getByText('La Bonanza Restaurante')).toBeVisible()
+  await expect(page.locator('.restaurant-card').filter({ hasText: 'La Bonanza Restaurante' })).toBeVisible()
 })
 
 test('comunidad permite publicar, dar me gusta y comentar', async ({ page }) => {
