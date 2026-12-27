@@ -31,9 +31,9 @@ const initialPosts=[{id:1,name:'Alejandra G.',handle:'@alegutz',minutes:'9 min',
 export default function Home() {
  const [query,setQuery]=useState('')
  const [category,setCategory]=useState('Todos')
- const [favorites,setFavorites]=useState([])
+ const [favorites,setFavorites]=useState(()=>{try{return JSON.parse(localStorage.getItem('mundi-favorites')||'[]')}catch{return []}})
  const [favoriteView,setFavoriteView]=useState('categorias')
- const [favoriteLists,setFavoriteLists]=useState([])
+ const [favoriteLists,setFavoriteLists]=useState(()=>{try{return JSON.parse(localStorage.getItem('mundi-favorite-lists')||'[]')}catch{return []}})
  const [createListOpen,setCreateListOpen]=useState(false)
  const [newListName,setNewListName]=useState('')
  const [active,setActive]=useState('Inicio')
@@ -44,6 +44,8 @@ export default function Home() {
  const [mapNeighborhood,setMapNeighborhood]=useState('Barrios')
  const [mapOpenNow,setMapOpenNow]=useState(false)
  useEffect(()=>{const onScroll=()=>setHeaderCompact(window.scrollY>180);window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[])
+ useEffect(()=>{localStorage.setItem('mundi-favorites',JSON.stringify(favorites))},[favorites])
+ useEffect(()=>{localStorage.setItem('mundi-favorite-lists',JSON.stringify(favoriteLists))},[favoriteLists])
  const [notice,setNotice]=useState('')
  const [showAll,setShowAll]=useState(false)
  const [posts,setPosts]=useState(initialPosts)
@@ -59,10 +61,12 @@ export default function Home() {
  const navigate=useNavigate()
  const user=sessionStorage.getItem('mundi-demo-user')
  const displayName=sessionStorage.getItem('mundi-demo-name') || (user ? user.split('@')[0] : 'Invitado')
- const filtered=useMemo(()=>restaurants.filter(r=>(category==='Todos'||r.category===category||r.type.toLowerCase().includes(category.toLowerCase()))&&(r.name.toLowerCase().includes(query.toLowerCase())||r.type.toLowerCase().includes(query.toLowerCase()))),[category,query])
+ const categoryAliases={'Cerca mío':null,'Restaurantes':null,'Bodegones':'Comida casera','Pizzerías':'Pizza','Parrillas':'Parrilla','Milanesas':'Comida casera','Comida rápida':'Comida rápida','Pastas':'Pastas'}
+ const filtered=useMemo(()=>restaurants.filter(r=>{const selected=categoryAliases[category]??category;const matchesCategory=!selected||r.category===selected||r.type.toLowerCase().includes(selected.toLowerCase());const term=query.trim().toLowerCase();return matchesCategory&&(!term||r.name.toLowerCase().includes(term)||r.type.toLowerCase().includes(term)||r.address.toLowerCase().includes(term))}),[category,query])
  function toggleFavorite(id){setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}
  function selectNav(label){setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
  const visibleRestaurants=showAll?filtered:filtered.slice(0,6)
+ const showSearchResults=Boolean(query.trim())||category!=='Todos'
  const favoriteRestaurants=restaurants.filter(r=>favorites.includes(r.id))
  function MundiHeading({title,emoji,action}){return <div className="mundi-heading"><h2>{title} {emoji}</h2><button onClick={action} aria-label={'Ver más: '+title}><ChevronRight size={23}/></button></div>}
  function RestaurantCard({r}){return <article className="restaurant-card" key={r.id}><div className={'restaurant-cover '+r.tone}><span className="restaurant-emoji">{r.emoji}</span>{!r.real&&<span className="demo-tag">DEMO</span>}<button className={'favorite-button '+(favorites.includes(r.id)?'is-favorite':'')} onClick={()=>toggleFavorite(r.id)} aria-label={favorites.includes(r.id)?'Quitar de favoritos':'Agregar a favoritos'}><Heart size={18} fill={favorites.includes(r.id)?'currentColor':'none'}/></button></div><div className="restaurant-info"><div className="restaurant-title-row"><h3>{r.name}</h3>{r.real&&<span className="place-type-label">REAL</span>}</div><p>{r.type}</p><div className="restaurant-meta"><span><MapPin size={13}/>{r.real?r.address:'Local de demostración'}</span></div></div></article>}
@@ -76,7 +80,8 @@ export default function Home() {
      {!headerCompact&&<div className="mundi-hero-banner"><div className="mundi-hero-texture"/><div className="mundi-hero-copy"><span>✨ MUNDI · PERICO</span><strong>¡Comé rico<br/>y aprovechá!</strong><small>Descubrí promos y sabores cerca tuyo.</small><button onClick={()=>document.getElementById('mundi-hot')?.scrollIntoView({behavior:'smooth'})}>Descubrir ofertas <ChevronRight size={16}/></button></div><div className="mundi-hero-food"><img src={photo('photo-1568901346375-23c9450c58cd',650)} alt="Hamburguesa"/><img src={photo('photo-1626082927389-6cd097cdc6ec',350)} alt="Pollo crocante"/></div><span className="mundi-hero-offer">HASTA <b>35%</b><small>OFF · DEMO</small></span><span className="mundi-demo-stamp">PROMO DEMO</span></div>}
     </div>
     <div className="mundi-home-content">{notice&&<div className="inline-notice">{notice}<button onClick={()=>setNotice('')}><X size={15}/></button></div>}
-     <section className="mundi-categories"><div className="mundi-category-row">{homeCategories.map(([name,emoji])=><button key={name} onClick={()=>{setCategory(name==='Cerca mío'?'Todos':name==='Pizzerías'?'Pizza':name==='Restaurantes'?'Todos':name);document.getElementById('mundi-featured')?.scrollIntoView({behavior:'smooth'})}}><span>{emoji}</span><small>{name}</small></button>)}</div></section>
+     <section className="mundi-categories"><div className="mundi-category-row">{homeCategories.map(([name,emoji])=><button key={name} type="button" className={category===name?'category-selected':''} aria-pressed={category===name} onClick={()=>{setQuery('');setCategory(name);setShowAll(false)}}><span>{emoji}</span><small>{name}</small></button>)}</div></section>
+     {showSearchResults&&<section className="mundi-search-results" id="mundi-search-results"><div className="mundi-search-results-head"><div><span>EXPLORAR PERICO</span><h2>{query.trim()?`Resultados para “${query.trim()}”`:category}</h2></div><button type="button" onClick={()=>{setQuery('');setCategory('Todos');setShowAll(false)}}>Limpiar filtros</button></div>{visibleRestaurants.length?<div className="restaurant-grid">{visibleRestaurants.map(r=><RestaurantCard r={r} key={r.id}/>)}</div>:<div className="mundi-search-empty"><Search size={25}/><strong>No encontramos locales</strong><span>Probá con otro nombre o categoría.</span></div>}{filtered.length>6&&<button className="mundi-search-more" onClick={()=>setShowAll(v=>!v)}>{showAll?'Ver menos':'Ver todos los resultados'}</button>}</section>}
      <section className="mundi-section"><MundiHeading title="Promociones destacadas" emoji="🎉" action={()=>setNotice('Promociones ilustrativas para la demo.')} /><div className="mundi-promo-rail"><article className="mundi-promo-card"><img src={photo('photo-1624371414361-e670edf4898d')} alt="Churros"/><div><b>30% OFF</b><strong>Algo dulce para compartir</strong><small>Promoción DEMO</small></div></article><article className="mundi-promo-card"><img src={photo('photo-1533089860892-a7c6f0a88666')} alt="Desayuno"/><div><b>$ 7.500</b><strong>Brunch para dos</strong><small>Precio DEMO</small></div></article><article className="mundi-promo-card"><img src={photo('photo-1513104890138-7c749659a591')} alt="Pizza"/><div><b>2 x 1</b><strong>Noche de pizza</strong><small>Oferta DEMO</small></div></article></div></section>
      <section className="mundi-section" id="mundi-hot"><MundiHeading title="Ofertas Hot" emoji="🔥" action={()=>setNotice('Ofertas de ejemplo, sin compra real.')} /><div className="mundi-product-rail">{hotDeals.map((item,i)=><article className="mundi-deal-card" key={item[0]}><div className="mundi-deal-image"><img src={photo(item[6])} alt={item[0]}/><span className="mundi-timer"><Timer size={13}/>{item[5]}</span><button onClick={()=>toggleFavorite('hot-'+i)} className={favorites.includes('hot-'+i)?'saved':''} aria-label="Guardar oferta"><Heart size={20}/></button><b>{item[4]}</b></div><div className="mundi-deal-details"><small>⌂ {item[1]} · DEMO</small><strong>{item[2]} <del>{item[3]}</del></strong><p>{item[0]}</p><span>Valoración ilustrativa</span></div></article>)}</div></section>
      <section className="mundi-rewards"><div><strong>¡Comé y ganá premios!</strong><p>Con cada compra sumás puntos y descubrís beneficios.</p><button onClick={()=>setNotice('El programa de puntos es ilustrativo y no está activo.')}>Conocer más</button></div><span>🎁🍔</span></section>
