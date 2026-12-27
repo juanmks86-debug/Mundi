@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, MapPin, SlidersHorizontal, Heart, Star, Clock3, ChevronRight, Home as HomeIcon, Users, Map, UserRound, Utensils, X, Settings, Pencil, HelpCircle, ShoppingBag, Award, MessageCircle, Navigation, List, LocateFixed } from 'lucide-react'
+import { Search, MapPin, SlidersHorizontal, Heart, Star, ChevronRight, Home as HomeIcon, Users, Map, UserRound, X, Settings, Pencil, HelpCircle, ShoppingBag, Award, MessageCircle, Navigation } from 'lucide-react'
 
 const categories = [{name:'Todos',emoji:'✨'},{name:'Hamburguesas',emoji:'🍔'},{name:'Pizza',emoji:'🍕'},{name:'Café',emoji:'☕'},{name:'Comida regional',emoji:'🫔'},{name:'Comida casera',emoji:'🍲'}]
 const restaurants = [
@@ -22,7 +22,6 @@ const restaurants = [
  {id:'verde-lima',name:'Verde Lima',type:'Saludable · Bowls',address:'Ubicación simulada · Perico',emoji:'🥑',tone:'restaurant-green',real:false,category:'Comida saludable'},
 ]
 const nav = [{label:'Inicio',icon:HomeIcon},{label:'Comunidad',icon:Users},{label:'Mapa',icon:Map},{label:'Favoritos',icon:Heart},{label:'Perfil',icon:UserRound}]
-const mapQuery = 'restaurantes y locales gastronómicos en Perico, Jujuy, Argentina'
 
 export default function Home() {
  const [query,setQuery]=useState('')
