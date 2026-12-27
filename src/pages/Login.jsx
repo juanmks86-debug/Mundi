@@ -5,6 +5,12 @@ import { ArrowLeft, Eye, EyeOff, Utensils } from 'lucide-react'
 const DEMO_USERNAME = '@juanflores29776'
 const DEMO_PASSWORD = 'PatoFeliz12@'
 
+async function hashPassword(value) {
+  const bytes = new TextEncoder().encode(value)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
 export default function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -12,15 +18,29 @@ export default function Login() {
   const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
-    if (username.trim() !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
-      setError('El usuario o la contraseña no son correctos. Usá los datos del acceso demo.')
+    const normalized = username.trim().toLowerCase()
+    if (normalized === DEMO_USERNAME.toLowerCase() && password === DEMO_PASSWORD) {
+      sessionStorage.setItem('mundi-demo-user', DEMO_USERNAME)
+      sessionStorage.setItem('mundi-demo-name', 'Juan Flores')
+      navigate('/inicio')
       return
     }
-    sessionStorage.setItem('mundi-demo-user', DEMO_USERNAME)
-    sessionStorage.setItem('mundi-demo-name', 'Juan Flores')
-    navigate('/inicio')
+    try {
+      const accounts = JSON.parse(localStorage.getItem('mundi-demo-accounts') || '[]')
+      const account = accounts.find(item => item.email.toLowerCase() === normalized)
+      if (account && account.passwordHash === await hashPassword(password)) {
+        sessionStorage.setItem('mundi-demo-user', account.email)
+        sessionStorage.setItem('mundi-demo-name', account.name)
+        navigate('/inicio')
+        return
+      }
+    } catch {
+      setError('No se pudieron leer las cuentas guardadas en este navegador.')
+      return
+    }
+    setError('El correo o la contraseña no son correctos. Revisá tus datos e intentá nuevamente.')
   }
 
   return <main className="auth-layout">
