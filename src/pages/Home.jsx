@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, MapPin, SlidersHorizontal, Heart, Star, ChevronRight, Home as HomeIcon, Users, Map, UserRound, X, Settings, Pencil, HelpCircle, ShoppingBag, Award, MessageCircle, Navigation, Plus, MoreVertical, Send, ImagePlus, X as CloseIcon, Bell, ShoppingCart, Timer, Play } from 'lucide-react'
 
-const categories = [{name:'Todos',emoji:'✨'},{name:'Hamburguesas',emoji:'🍔'},{name:'Pizza',emoji:'🍕'},{name:'Café',emoji:'☕'},{name:'Comida regional',emoji:'🫔'},{name:'Comida casera',emoji:'🍲'}]
 const restaurants = [
  {id:'bonanza',name:'La Bonanza Restaurante',type:'Restaurante · Parrilla',address:'9 de Julio N90, Perico',emoji:'🥩',tone:'restaurant-gold',real:true,category:'Parrilla'},
  {id:'pachamama',name:'Pachamama',type:'Restaurante familiar',address:'Lavalle 129, Perico',emoji:'🫔',tone:'restaurant-red',real:true,category:'Comida regional'},
