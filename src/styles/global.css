@@ -557,3 +557,80 @@
 @keyframes mundi-notification-pulse{0%{box-shadow:0 0 0 0 #ffd45c70}70%{box-shadow:0 0 0 7px #ffd45c00}100%{box-shadow:0 0 0 0 #ffd45c00}}
 @keyframes mundi-cart-badge-in{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.mundi-top-actions button,.mundi-stickybar>button.mundi-cart-button,.mundi-cart-button svg,.mundi-notification-button svg{transition:none;animation:none}.mundi-notification-button i{animation:none}}
+
+
+/* MUNDI · carruseles premium: desplazamiento, elevación y zoom sutil */
+.mundi-category-row,
+.mundi-promo-rail,
+.mundi-product-rail,
+.mundi-place-rail,
+.mundi-flash-rail {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.mundi-promo-rail > *,
+.mundi-product-rail > *,
+.mundi-place-rail > *,
+.mundi-flash-rail > * {
+  transition: transform .24s cubic-bezier(.2,.75,.25,1), filter .24s ease;
+  transform-origin: center bottom;
+  animation: mundi-carousel-enter .42s both;
+}
+.mundi-promo-rail > *:hover,
+.mundi-product-rail > *:hover,
+.mundi-place-rail > *:hover,
+.mundi-flash-rail > *:hover {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 9px 12px rgba(49,35,22,.10));
+}
+.mundi-promo-card img,
+.mundi-deal-image > img,
+.mundi-place-rail img,
+.mundi-flash-rail img {
+  transition: transform .45s cubic-bezier(.2,.7,.25,1);
+}
+.mundi-promo-card:hover img,
+.mundi-deal-card:hover .mundi-deal-image > img {
+  transform: scale(1.045);
+}
+.mundi-promo-rail > *:active,
+.mundi-product-rail > *:active,
+.mundi-place-rail > *:active,
+.mundi-flash-rail > *:active {
+  transform: scale(.985);
+}
+.mundi-category-row button {
+  transition: transform .22s ease, color .22s ease;
+}
+.mundi-category-row button:active {
+  transform: scale(.96);
+}
+.mundi-category-row button:focus-visible,
+.mundi-heading button:focus-visible {
+  outline: 3px solid rgba(232,121,50,.35);
+  outline-offset: 4px;
+}
+@keyframes mundi-carousel-enter {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mundi-category-row,
+  .mundi-promo-rail,
+  .mundi-product-rail,
+  .mundi-place-rail,
+  .mundi-flash-rail {
+    scroll-behavior: auto;
+  }
+  .mundi-promo-rail > *,
+  .mundi-product-rail > *,
+  .mundi-place-rail > *,
+  .mundi-flash-rail > *,
+  .mundi-promo-card img,
+  .mundi-deal-image > img,
+  .mundi-category-row button {
+    animation: none;
+    transition: none;
+  }
+}
