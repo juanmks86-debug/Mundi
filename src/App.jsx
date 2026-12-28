@@ -6,7 +6,7 @@ import Register from './pages/Register'
 import './styles/global.css'
 
 function ProtectedRoute({ children }) {
-  const authenticated = Boolean(sessionStorage.getItem('mundi-demo-user'))
+  const authenticated = Boolean(sessionStorage.getItem('mundi-demo-user') || localStorage.getItem('mundi-demo-user'))
   return authenticated ? children : <Navigate to="/login" replace />
 }
 
