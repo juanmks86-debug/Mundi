@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Eye, EyeOff, Utensils } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, Utensils, Mail, Lock, CircleHelp } from 'lucide-react'
 
 const DEMO_USERNAME = '@juanflores29776'
 const DEMO_PASSWORD = 'PatoFeliz12@'
@@ -12,40 +12,61 @@ async function hashPassword(value) {
 }
 
 export default function Login() {
-  const [username, setUsername] = useState('')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [visible, setVisible] = useState(false)
+  const [remember, setRemember] = useState(false)
   const [error, setError] = useState('')
+  const [help, setHelp] = useState(false)
   const navigate = useNavigate()
 
   async function submit(event) {
     event.preventDefault()
-    const normalized = username.trim().toLowerCase()
+    setError('')
+    const normalized = identifier.trim().toLowerCase()
+    let user = ''
+    let name = ''
     if (normalized === DEMO_USERNAME.toLowerCase() && password === DEMO_PASSWORD) {
-      sessionStorage.setItem('mundi-demo-user', DEMO_USERNAME)
-      sessionStorage.setItem('mundi-demo-name', 'Juan Flores')
-      navigate('/inicio')
-      return
-    }
-    try {
-      const accounts = JSON.parse(localStorage.getItem('mundi-demo-accounts') || '[]')
-      const account = accounts.find(item => item.email.toLowerCase() === normalized)
-      if (account && account.passwordHash === await hashPassword(password)) {
-        sessionStorage.setItem('mundi-demo-user', account.email)
-        sessionStorage.setItem('mundi-demo-name', account.name)
-        navigate('/inicio')
+      user = DEMO_USERNAME
+      name = 'Juan Flores'
+    } else {
+      try {
+        const accounts = JSON.parse(localStorage.getItem('mundi-demo-accounts') || '[]')
+        const account = accounts.find(item => item.email?.toLowerCase() === normalized)
+        if (account && account.passwordHash === await hashPassword(password)) {
+          user = account.email
+          name = account.name
+        }
+      } catch {
+        setError('No se pudieron leer las cuentas guardadas en este navegador.')
         return
       }
-    } catch {
-      setError('No se pudieron leer las cuentas guardadas en este navegador.')
+    }
+    if (!user) {
+      setError('El correo o la contraseña no son correctos. Revisá tus datos e intentá nuevamente.')
       return
     }
-    setError('El correo o la contraseña no son correctos. Revisá tus datos e intentá nuevamente.')
+    sessionStorage.setItem('mundi-demo-user', user)
+    sessionStorage.setItem('mundi-demo-name', name)
+    if (remember) {
+      localStorage.setItem('mundi-demo-user', user)
+      localStorage.setItem('mundi-demo-name', name)
+    } else {
+      localStorage.removeItem('mundi-demo-user')
+      localStorage.removeItem('mundi-demo-name')
+    }
+    navigate('/inicio')
   }
 
   return <main className="auth-layout">
     <Link to="/" className="auth-back"><ArrowLeft size={18} /> Volver</Link>
     <section className="auth-visual"><span className="brand-mark">mundi<span>.</span></span><div className="auth-visual-content"><span className="eyebrow">TU PRÓXIMO SABOR TE ESPERA</span><h1>Hay un mundo<br />por <em>descubrir.</em></h1><p>Restaurantes, sabores y experiencias para disfrutar cerca tuyo.</p><div className="auth-food-art"><span>🍝</span><span>🥗</span><span>🍰</span></div><div className="auth-visual-caption"><Utensils size={16} /> Explorá. Elegí. Disfrutá.</div></div><span className="auth-visual-footer">MUNDI · DESCUBRÍ TU LUGAR</span></section>
-    <section className="auth-form-side"><div className="auth-form-wrap"><span className="auth-mobile-brand brand-mark">mundi<span>.</span></span><span className="eyebrow">QUÉ BUENO TENERTE DE VUELTA</span><h2>Iniciá sesión</h2><p className="auth-intro">Ingresá con las credenciales de demostración para explorar MUNDI.</p><div className="demo-access"><strong>Acceso de demostración</strong><span>Usuario: <b>{DEMO_USERNAME}</b></span><span>Contraseña: <b>{DEMO_PASSWORD}</b></span></div><form onSubmit={submit} className="auth-form"><label htmlFor="login-username">Usuario</label><input id="login-username" type="text" autoComplete="username" placeholder="@tuusuario" value={username} onChange={e => setUsername(e.target.value)} required /><label htmlFor="login-password">Contraseña</label><div className="auth-password"><input id="login-password" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Ingresá tu contraseña" value={password} onChange={e => setPassword(e.target.value)} required /><button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{visible ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>{error && <p className="auth-error" role="alert">{error}</p>}<button className="primary-button auth-submit" type="submit">Ingresar <ArrowLeft className="button-arrow" size={18} /></button></form><p className="auth-switch">¿Todavía no tenés cuenta? <Link to="/registro">Crear cuenta</Link></p><p className="demo-note">MUNDI · Versión de demostración. El acceso no utiliza un servidor de autenticación.</p></div></section>
+    <section className="auth-form-side"><div className="auth-form-wrap"><span className="auth-mobile-brand brand-mark">mundi<span>.</span></span><span className="eyebrow">QUÉ BUENO TENERTE DE VUELTA</span><h2>Iniciá sesión</h2><p className="auth-intro">Ingresá a tu cuenta y seguí descubriendo nuevos sabores.</p>
+      <div className="demo-access"><strong>¿Querés probar MUNDI?</strong><span>Podés ingresar con la cuenta de demostración o crear tu propia cuenta.</span><button type="button" className="demo-fill-button" onClick={() => { setIdentifier(DEMO_USERNAME); setPassword(DEMO_PASSWORD); setError('') }}>Completar acceso de demostración</button></div>
+      <form onSubmit={submit} className="auth-form"><label htmlFor="login-identifier">Correo electrónico</label><div className="auth-input-icon"><Mail size={18}/><input id="login-identifier" type="text" autoComplete="username" placeholder="nombre@correo.com o usuario demo" value={identifier} onChange={e => setIdentifier(e.target.value)} required /></div><label htmlFor="login-password">Contraseña</label><div className="auth-password"><Lock size={18} className="auth-password-icon"/><input id="login-password" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Ingresá tu contraseña" value={password} onChange={e => setPassword(e.target.value)} required /><button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{visible ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
+        <div className="auth-options"><label className="remember-option"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/> <span>Recordarme en este dispositivo</span></label><button type="button" className="auth-help-link" onClick={() => setHelp(!help)}>¿Olvidaste tu contraseña?</button></div>
+        {help && <p className="auth-inline-note" role="status"><CircleHelp size={16}/> Esta versión de demostración guarda las cuentas localmente y no puede enviar enlaces de recuperación. Si no recordás la clave, podés crear una nueva cuenta.</p>}
+        {error && <p className="auth-error" role="alert">{error}</p>}<button className="primary-button auth-submit" type="submit">Ingresar <ArrowLeft className="button-arrow" size={18} /></button></form>
+      <p className="auth-switch">¿Todavía no tenés cuenta? <Link to="/registro">Crear cuenta</Link></p><p className="demo-note">Versión de demostración. Las cuentas y sesiones se guardan en este navegador; no se sincronizan con otros dispositivos.</p></div></section>
   </main>
 }
