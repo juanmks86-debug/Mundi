@@ -501,3 +501,20 @@
 @media(prefers-reduced-motion:reduce){
   .mundi-category-row button span.mundi-category-icon,.mundi-category-row .mundi-category-icon img{transition:none}
 }
+
+
+/* Favoritos: confirmación visual coherente en todas las tarjetas */
+.favorite-button{position:relative;isolation:isolate;overflow:visible;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.favorite-button:focus-visible{outline:3px solid #e87932;outline-offset:3px}
+.favorite-button.is-favorite{color:#e45e52;background:#fff0ef;box-shadow:0 2px 9px #e45e5225}
+.favorite-button.is-favorite svg{animation:mundi-heart-pop .38s cubic-bezier(.2,.8,.3,1) both}
+.favorite-button.is-favorite::after{content:'♥';position:absolute;z-index:-1;left:50%;top:50%;color:#ee8177;font-size:12px;opacity:0;pointer-events:none;animation:mundi-heart-spark .58s ease-out both}
+@keyframes mundi-heart-spark{0%{opacity:0;transform:translate(-50%,-20%) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translate(22%,-190%) scale(1.15)}}
+.mundi-deal-image button.favorite-button{background:#fff;color:#766b63}
+.mundi-deal-image button.favorite-button.is-favorite{background:#fff0ef;color:#e45e52}
+.pv-photo .pv-favorite-button{width:48px;height:48px;border:0;border-radius:50%;background:#292524;color:#fff}
+.pv-photo .pv-favorite-button.is-favorite{background:#fff0ef;color:#e45e52}
+.favorite-toast{position:fixed;z-index:80;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:12px 17px;border:1px solid #f2d1ca;border-radius:999px;background:#fff;color:#3c302c;box-shadow:0 8px 28px #3b241b24;font-size:13px;font-weight:800;white-space:nowrap;animation:mundi-pop-in .22s ease both}
+.favorite-toast svg{color:#e45e52}
+@media(max-width:760px){.favorite-toast{bottom:calc(84px + env(safe-area-inset-bottom));font-size:12px}}
+@media(prefers-reduced-motion:reduce){.favorite-button.is-favorite svg,.favorite-button.is-favorite::after,.favorite-toast{animation:none}}
