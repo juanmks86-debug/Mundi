@@ -20,7 +20,7 @@ export function ProductView({ product, saved, onBack, onSave, onAdd }) {
     <div className="pv-inner">
       <div className="pv-photo"><img src={product.img} alt={product.name} />
         <button aria-label="Volver" onClick={onBack}><ArrowLeft /></button>
-        <div><button aria-label="Guardar producto" aria-pressed={saved} onClick={onSave}><Heart fill={saved ? 'currentColor' : 'none'} /></button><button aria-label="Compartir" onClick={share}><Share2 /></button></div>
+        <div><button type="button" className={'favorite-button pv-favorite-button '+(saved?'is-favorite':'')} aria-label={saved?'Quitar de favoritos':'Guardar producto'} aria-pressed={saved} onClick={onSave}><Heart fill={saved ? 'currentColor' : 'none'} /></button><button aria-label="Compartir" onClick={share}><Share2 /></button></div>
       </div>
       {product.timer && <div className="pv-timer">{two(left / 3600)}h {two(left % 3600 / 60)}m {two(left % 60)}s</div>}
       <div className="pv-body">
