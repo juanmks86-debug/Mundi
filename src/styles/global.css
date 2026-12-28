@@ -466,3 +466,4 @@
 .discovery-main:has(>.favorites-page){padding-top:0}.favorites-page:has(>.acc-page){margin:0 auto;padding:0;width:100%}
 
 .smart-search{margin:16px 18px}.smart-search h2{font:800 20px Manrope,sans-serif;margin:0}.smart-search p{color:#666;font-size:14px}
+.sentiment-tag{font-size:13px;color:#6b625c;background:#f5f4f2;border-radius:10px;padding:8px 12px;margin:8px 0}
