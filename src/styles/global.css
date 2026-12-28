@@ -518,3 +518,24 @@
 .favorite-toast svg{color:#e45e52}
 @media(max-width:760px){.favorite-toast{bottom:calc(84px + env(safe-area-inset-bottom));font-size:12px}}
 @media(prefers-reduced-motion:reduce){.favorite-button.is-favorite svg,.favorite-button.is-favorite::after,.favorite-toast{animation:none}}
+
+
+/* Navegación premium MUNDI: cápsula deslizante, rebote y transiciones */
+.bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch;gap:0;padding-left:0;padding-right:0;isolation:isolate}
+.bottom-nav-indicator{position:absolute;z-index:0;pointer-events:none;left:0;top:50%;width:20%;height:48px;box-sizing:border-box;padding-inline:10px;transform:translate(calc(var(--active-index,0)*100%),-50%);transition:transform .42s cubic-bezier(.22,.8,.24,1);}
+.bottom-nav-indicator::before{content:'';display:block;width:100%;height:100%;border-radius:17px;background:linear-gradient(145deg,#fff1e5,#ffe6d3);box-shadow:inset 0 0 0 1px #f8d5bd,0 3px 10px #d8793512}
+.bottom-nav .bottom-nav-item{z-index:1;width:100%;max-width:none;min-width:0;flex:initial;background:transparent}
+.bottom-nav .bottom-nav-item.active:not(.map-tab){background:transparent;color:#d96f2c}
+.bottom-nav .bottom-nav-item.active:not(.map-tab) .bottom-nav-icon{background:transparent}
+.bottom-nav .bottom-nav-item.active:not(.map-tab):after{display:none}
+.bottom-nav .bottom-nav-item.active .bottom-nav-icon{animation:mundi-nav-bounce .48s cubic-bezier(.2,.85,.25,1) both}
+.bottom-nav .bottom-nav-item .bottom-nav-icon svg{transition:color .22s ease,stroke-width .22s ease}
+.bottom-nav .bottom-nav-item:not(.active) .bottom-nav-icon{background:transparent}
+.bottom-nav .bottom-nav-item.map-tab{width:100%;min-width:0;max-width:none;flex:initial;margin:0;height:70px}
+.bottom-nav .bottom-nav-item.map-tab .bottom-nav-icon{justify-self:center}
+.bottom-nav .bottom-nav-item.map-tab.map-active .bottom-nav-icon{animation:mundi-map-bounce .5s cubic-bezier(.2,.85,.25,1) both}
+@keyframes mundi-nav-bounce{0%{transform:scale(.88)}42%{transform:scale(1.16)}72%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes mundi-map-bounce{0%{transform:translateY(-10px) scale(.88)}45%{transform:translateY(-10px) scale(1.12)}75%{transform:translateY(-10px) scale(.97)}100%{transform:translateY(-12px) scale(1.04)}}
+@media(max-width:760px){.bottom-nav{padding-left:0;padding-right:0}.bottom-nav-indicator{height:44px;padding-inline:7px}.bottom-nav .bottom-nav-item.map-tab{width:100%;min-width:0;max-width:none;flex:initial;margin:0}.bottom-nav .bottom-nav-item.map-tab .bottom-nav-icon{width:51px;height:51px;flex-basis:51px}}
+@media(max-width:350px){.bottom-nav .bottom-nav-item.map-tab{width:100%;min-width:0;max-width:none;flex:initial;margin:0}.bottom-nav .bottom-nav-item.map-tab .bottom-nav-icon{width:47px;height:47px;flex-basis:47px}}
+@media(prefers-reduced-motion:reduce){.bottom-nav-indicator{transition:none}.bottom-nav .bottom-nav-item.active .bottom-nav-icon{animation:none}}
