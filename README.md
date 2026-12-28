@@ -12,13 +12,44 @@ Facilitar el descubrimiento de establecimientos y propuestas gastronómicas, ace
 
 - **Inicio:** promociones destacadas, ofertas, recomendaciones y selecciones gastronómicas.
 - **Categorías:** exploración por tipo de comida y establecimiento.
-- **Búsqueda:** búsqueda de locales y productos.
+- **Búsqueda:** búsqueda de locales y productos, también en lenguaje natural.
+- **Detalle de producto:** precio, descuento, cantidad, favorito y compartir.
 - **Mapa:** consulta de ubicaciones y descubrimiento de establecimientos.
 - **Comunidad:** espacio de interacción y contenido para usuarios.
-- **Favoritos:** acceso a los establecimientos guardados.
-- **Perfil:** sección de cuenta y preferencias del usuario.
+- **Favoritos:** locales y productos guardados, y listas propias.
+- **Perfil y configuración:** datos de la cuenta de demostración y cierre de sesión.
 - **Notificaciones:** acceso a avisos y novedades.
-- **Carrito:** sección prevista para una etapa posterior.
+- **Carrito:** de demostración; no cobra ni envía pedidos.
+
+## 🤖 Funciones inteligentes
+
+Las tres funcionan en el navegador, sin backend.
+
+### 1. Búsqueda en lenguaje natural
+
+Ejemplo: `algo económico en el centro que no sea pizza`. Reconoce categorías, exclusiones, “económico”, precio máximo y “centro”. Usa **reglas propias** (no es un modelo entrenado). Si se pide algo sobre ingredientes o alérgenos (por ejemplo, “sin gluten”), avisa que no tiene esos datos.
+
+Las etiquetas y zonas de `src/ai/catalog.js` son ilustrativas.
+
+### 2. “Recomendado para vos”
+
+**Filtrado basado en contenido** con similitud del coseno. Usa favoritos, carrito, búsquedas y productos vistos en el navegador, y explica cada sugerencia. El historial de búsquedas y vistas se puede borrar. No usa datos de otros usuarios.
+
+### 3. Análisis de opiniones (experimental)
+
+En Comunidad, estima si una opinión es **positiva, neutral o negativa** con un clasificador **Naive Bayes** entrenado con 651 frases **generadas con IA**. El tema (precio, atención o calidad) se detecta con palabras clave.
+
+| Evaluación con frases no usadas al entrenar | Aciertos |
+|---|---|
+| Validación cruzada de 5 partes (651 frases) | 74 % |
+| División de la prueba automática | 71 % (91 de 129) |
+
+Al azar sería cerca del 33 %. Las variantes del modelo se compararon con estos mismos datos y **todavía no se evaluó con opiniones de personas**, por lo que en uso real el resultado puede ser menor. Falla aproximadamente una de cada cuatro veces o más, así que no debe usarse para calificar locales.
+
+### Pendiente
+
+- Evaluar el análisis con opiniones reales, recolectadas con permiso.
+- Tendencias gastronómicas, cuando haya datos de uso suficientes.
 
 ## 🛠️ Tecnologías
 
@@ -65,6 +96,7 @@ npm run dev      # Inicia el entorno de desarrollo
 npm run lint     # Ejecuta ESLint
 npm run build    # Genera la versión de producción
 npm run preview  # Previsualiza la compilación
+node --test tests/unit/*.test.js  # Pruebas de las funciones inteligentes
 ```
 
 ## 🗂️ Estructura general
@@ -73,6 +105,7 @@ npm run preview  # Previsualiza la compilación
 Mundi/
 ├── public/          # Recursos estáticos e imágenes
 ├── src/
+│   ├── ai/          # Búsqueda, recomendaciones y análisis de opiniones
 │   ├── components/  # Componentes reutilizables
 │   ├── pages/       # Vistas y secciones de la aplicación
 │   ├── styles/      # Estilos de la interfaz
@@ -92,6 +125,8 @@ Las funcionalidades y el alcance pueden modificarse a medida que avance el desar
 ## 📍 Alcance inicial
 
 La primera etapa del proyecto está enfocada en **Perico, Jujuy, Argentina**.
+
+Demostración en línea: https://mundi-three.vercel.app
 
 ## 👨‍💻 Autoría
 
