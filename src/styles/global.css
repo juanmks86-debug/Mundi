@@ -464,3 +464,5 @@
 .sheet-option{display:flex;align-items:center;gap:12px;font-weight:700}.sheet-option span{font-size:30px}.sheet-option input{margin-left:auto;width:22px;height:22px;accent-color:#c17c00}
 .sheet-submit{border:0;border-radius:30px;background:#292524;color:#fff;padding:16px;font-weight:800}.sheet-submit:disabled{background:#8d8581}
 .discovery-main:has(>.favorites-page){padding-top:0}.favorites-page:has(>.acc-page){margin:0 auto;padding:0;width:100%}
+
+.smart-search{margin:16px 18px}.smart-search h2{font:800 20px Manrope,sans-serif;margin:0}.smart-search p{color:#666;font-size:14px}
