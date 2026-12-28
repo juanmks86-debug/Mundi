@@ -435,3 +435,32 @@
 .acc-savings{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fbfaf8;border:1px solid #f0eeea;border-radius:16px;padding:18px 24px;margin-top:24px}
 .acc-savings small,.acc-savings strong,.acc-savings span{display:block}.acc-savings strong{font-size:34px;color:#f7a823}.acc-savings i{font-size:62px;font-style:normal}
 .acc-actions{margin-top:12px}.acc-actions button{flex:1;border:0;background:none;padding:14px 4px;font-weight:800;font-size:13px}.acc-actions button+button{border-left:1px solid #ddd}.acc-actions i{display:block;font-size:30px;font-style:normal;margin-bottom:6px}
+
+/* Detalle de producto, listas y filas */
+.discovery-main:has(.favorites-page>.acc-page){padding:0}
+.pv{position:fixed;inset:0;z-index:50;background:#fff;overflow-y:auto}.pv-inner{max-width:640px;margin:auto;min-height:100%;display:flex;flex-direction:column}
+.pv button,.sheet button{cursor:pointer}
+.pv-photo{position:relative;height:46vh;min-height:260px;flex:none;background:#eee}.pv-photo img{width:100%;height:100%;object-fit:cover}
+.pv-photo button{width:48px;height:48px;border:0;border-radius:50%;background:#292524;color:#fff;display:grid;place-items:center}
+.pv-photo>button{position:absolute;left:14px;top:18px}.pv-photo>div{position:absolute;right:14px;top:18px;display:flex;gap:10px}
+.pv-timer{position:relative;margin-top:-28px;background:#f5f4f2;border-radius:24px 24px 0 0;padding:14px;text-align:center;font-weight:800}
+.pv-body{padding:18px 18px 24px;flex:1}.pv-body h1{font:800 23px Manrope,sans-serif;margin:8px 0}.pv-body small{color:#777}
+.pv-price{display:flex;align-items:center;gap:12px}.pv-price strong{font-size:26px}.pv-price del{color:#888}.pv-price mark{background:#fff0c9;color:#a86b00;border-radius:20px;padding:6px 12px;font-weight:800}
+.pv-place{border-block:1px solid #eee;padding:16px 0;margin:18px 0;display:flex;flex-direction:column;gap:4px}
+.pv-hours{display:flex;gap:10px;align-items:center;background:#fffaea;border:1px solid #ffe29a;border-radius:12px;padding:14px;font-size:13px;font-weight:700}
+.pv-body p span{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-weight:700;font-size:14px}
+.pv-link{border:0;background:none;color:#b97a00;font-weight:800;display:block;margin:20px auto 0}
+.pv-bar{position:sticky;bottom:0;background:#fff;display:flex;gap:14px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eee}
+.pv-bar>div{display:flex;align-items:center;gap:12px;border:1px solid #ddd;border-radius:30px;padding:0 12px}.pv-bar>div button{border:0;background:none;display:grid;place-items:center}.pv-bar button:disabled{opacity:.3}
+.pv-bar>button{flex:1;height:52px;border:0;border-radius:30px;background:#292524;color:#fff;font-weight:800}
+.mundi-deal-card{cursor:pointer}
+.pv-row{display:flex;align-items:center;border-bottom:1px solid #eee}.pv-row>button:first-child{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:12px;cursor:pointer}.pv-row img{width:64px;height:64px;border-radius:10px;object-fit:cover}.pv-row small{display:block;color:#777}
+.pv-row .pv-toggle{width:auto;border:0}.pv-toggle{border:0;background:none;color:#b97a00;font-weight:800;padding:12px;cursor:pointer}
+.sheet-back{position:fixed;inset:0;z-index:60;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(100%,640px);max-height:88vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.sheet-head{display:flex;align-items:center}.sheet-head button{border:0;background:none}.sheet-head h2{flex:1;text-align:center;font-size:19px;margin:0 24px 0 0}
+.sheet-note{display:flex;gap:12px;align-items:center;background:#f5f4f2;border:1px solid #ddd;border-radius:12px;padding:14px;font-size:13px;font-weight:700}
+.sheet input:not([type=radio]){display:block;width:100%;margin-top:8px;padding:15px;border:1px solid #bbb;border-radius:12px;font-size:15px}
+.sheet-option{display:flex;align-items:center;gap:12px;font-weight:700}.sheet-option span{font-size:30px}.sheet-option input{margin-left:auto;width:22px;height:22px;accent-color:#c17c00}
+.sheet-submit{border:0;border-radius:30px;background:#292524;color:#fff;padding:16px;font-weight:800}.sheet-submit:disabled{background:#8d8581}
+.discovery-main:has(>.favorites-page){padding-top:0}.favorites-page:has(>.acc-page){margin:0 auto;padding:0;width:100%}
