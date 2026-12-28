@@ -1,10 +1,16 @@
+import { ProductRows } from './ProductView'
 import { ArrowLeft, Bell, ChevronRight, CreditCard, FileText, Headphones, LogOut, MapPin, MessageSquare, Pencil, Settings, Store, UserRound, UserPlus } from 'lucide-react'
 
 function Back({ onClick }) {
   return <button className="acc-back" aria-label="Volver" onClick={onClick}><ArrowLeft /></button>
 }
 
-export function CartView({ onBack, onOffers, onPlaces }) {
+export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onPlaces }) {
+  if (items.length) return <section className="acc-page">
+    <Back onClick={onBack} /><h1>Carrito</h1>
+    <ProductRows items={items} onOpen={onOpen} action={p => <button className="pv-toggle" onClick={() => onRemove(p.id)}>Quitar</button>} />
+    <h2>Total: {total}</h2><p>Demostración: no se cobra ni se envía ningún pedido.</p>
+  </section>
   return <section className="acc-page acc-cart">
     <Back onClick={onBack} /><h1>Carrito</h1>
     <div className="acc-empty"><span aria-hidden="true">🛒</span><h2>Tu carrito está vacío</h2><p>Añadí productos y comenzá a comprar</p></div>
