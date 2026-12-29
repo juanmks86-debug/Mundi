@@ -782,3 +782,40 @@
 .demo-access-compact .demo-fill-button:hover{background:#f8e8d7;transform:translateY(-2px);box-shadow:0 5px 14px #b96d3020}
 .demo-access-compact .demo-fill-button:active{transform:scale(.97)}
 @media(max-width:760px){.demo-access-compact{margin:15px 0 17px}}
+
+
+/* MUNDI · fondo editorial cálido para el panel visual del login */
+.auth-visual{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.9),transparent 34%),
+    radial-gradient(ellipse at 82% 72%,rgba(255,255,255,.52),transparent 36%),
+    linear-gradient(145deg,#fff8ef 0%,#f8e6d5 52%,#f2d8c3 100%);
+}
+.auth-visual:before{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  top:17%;left:-145px;
+  border-radius:50%;
+  background:rgba(255,255,255,.42);
+  filter:blur(2px);
+  pointer-events:none;
+}
+.auth-visual:after{
+  width:520px;height:520px;
+  right:-190px;bottom:-190px;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(237,181,137,.36) 68%,rgba(237,181,137,0) 70%);
+  pointer-events:none;
+}
+.auth-visual-content h1 em{text-shadow:0 5px 18px rgba(220,126,55,.12)}
+.auth-food-art span{
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 12px 28px rgba(86,58,33,.09);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.auth-food-art span:nth-child(1){transform:rotate(-5deg)}
+.auth-food-art span:nth-child(2){transform:translateY(7px) rotate(3deg)}
+.auth-food-art span:nth-child(3){transform:rotate(-3deg)}
+.auth-food-art span:hover{transform:translateY(-6px) rotate(0) scale(1.05);box-shadow:0 16px 32px rgba(86,58,33,.14)}
+@media(prefers-reduced-motion:reduce){.auth-food-art span{transition:none}}
