@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ef"/><stop offset=".55" stop-color="#f8e6d5"/><stop offset="1" stop-color="#f2d3b8"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad45"/><stop offset="1" stop-color="#ed6c24"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#704324" flood-opacity=".15"/></filter>
+ </defs>
+ <rect width="1200" height="630" rx="34" fill="url(#bg)"/>
+ <circle cx="1050" cy="80" r="190" fill="#fff" opacity=".32"/><circle cx="95" cy="550" r="150" fill="#f6bd83" opacity=".28"/>
+ <circle cx="970" cy="520" r="235" fill="#f2a45e" opacity=".16"/><circle cx="780" cy="70" r="66" fill="none" stroke="#efad45" stroke-width="8" opacity=".65"/>
+ <g transform="translate(82 65)">
+  <text x="0" y="78" font-family="Arial,sans-serif" font-size="92" font-weight="900" letter-spacing="-7" fill="#34251d">mundi<tspan fill="#ed762d">.</tspan></text>
+  <rect x="4" y="106" width="248" height="48" rx="24" fill="url(#orange)"/>
+  <text x="128" y="138" font-family="Arial,sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">✦ GASTRONOMÍA</text>
+  <text x="4" y="248" font-family="Arial,sans-serif" font-size="58" font-weight="900" fill="#34251d">Tu próximo sabor</text>
+  <text x="4" y="315" font-family="Arial,sans-serif" font-size="68" font-weight="900" font-style="italic" fill="#ed762d">te espera.</text>
+  <text x="7" y="374" font-family="Arial,sans-serif" font-size="25" fill="#665448">Restaurantes, sabores y experiencias</text>
+  <text x="7" y="410" font-family="Arial,sans-serif" font-size="25" fill="#665448">para disfrutar cerca tuyo.</text>
+  <g font-size="48" filter="url(#shadow)"><circle cx="42" cy="490" r="43" fill="#fff"/><text x="42" y="507" text-anchor="middle">🍝</text><circle cx="150" cy="490" r="43" fill="#fff"/><text x="150" y="507" text-anchor="middle">🍔</text><circle cx="258" cy="490" r="43" fill="#fff"/><text x="258" y="507" text-anchor="middle">🥗</text><circle cx="366" cy="490" r="43" fill="#fff"/><text x="366" y="507" text-anchor="middle">🍰</text></g>
+  <text x="7" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="800" letter-spacing="1.5" fill="#a6531d">DESCUBRÍ · EXPLORÁ · DISFRUTÁ</text>
+ </g>
+ <g transform="translate(760 170)" filter="url(#shadow)">
+  <rect x="28" y="0" width="330" height="365" rx="42" fill="#34251d" transform="rotate(7 193 182)"/>
+  <rect x="43" y="17" width="300" height="330" rx="30" fill="#fffaf4" transform="rotate(7 193 182)"/>
+  <g transform="rotate(7 193 182)">
+   <rect x="62" y="48" width="262" height="265" rx="18" fill="#e8eedf"/>
+   <path d="M62 120H324M62 205H324M150 48V313M238 48V313" stroke="#fff" stroke-width="12"/>
+   <path d="M80 75l45 20-20 40-42-20zm130 100 54 4-12 46-55-3z" fill="#bdd49e"/>
+   <path d="M194 105c0-31 24-55 53-55s53 24 53 55c0 43-53 105-53 105s-53-62-53-105" fill="#ed4d2f"/>
+   <circle cx="247" cy="105" r="19" fill="#fff2e8"/>
+  </g>
+ </g>
+ <rect x="0" y="604" width="1200" height="26" fill="url(#orange)"/>
+</svg>
