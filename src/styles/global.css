@@ -428,6 +428,21 @@
 .acc-cover>span{font-size:clamp(40px,11vw,62px);margin-bottom:45px;white-space:nowrap}
 .acc-cover button{border:0;border-radius:30px;background:#fff;height:42px;min-width:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
 .acc-cover .acc-support{position:absolute;left:18px;top:18px;padding:0 20px}.acc-cover>div{position:absolute;right:18px;top:18px;display:flex;gap:10px}
+.acc-cover .acc-tool-button{width:44px;height:44px;min-width:44px;padding:0;color:#3d3020;box-shadow:0 3px 10px #6b3d171c;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+.acc-cover .acc-tool-button:hover{background:#fff4dc;box-shadow:0 7px 18px #6b3d1730;transform:translateY(-3px) scale(1.06)}
+.acc-cover .acc-tool-button:active,.acc-cover .acc-support:active{transform:scale(.92)}
+.acc-cover .acc-tool-button:focus-visible,.acc-cover .acc-support:focus-visible{outline:3px solid #5a3b17;outline-offset:3px}
+.acc-edit-button svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.acc-edit-button:hover svg{animation:acc-pencil-write .55s ease-in-out}
+.acc-settings-button svg{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.acc-settings-button:hover svg{transform:rotate(90deg)}
+.acc-cover .acc-support{transition:transform .22s ease,background .22s,box-shadow .22s}
+.acc-cover .acc-support:hover{background:#fff4dc;box-shadow:0 6px 16px #6b3d1728;transform:translateY(-2px)}
+.acc-support-icon{transition:transform .3s ease}
+.acc-support:hover .acc-support-icon{transform:rotate(-12deg) scale(1.12)}
+@keyframes acc-pencil-write{0%{transform:rotate(0) translate(0)}30%{transform:rotate(-18deg) translate(-1px,-2px)}60%{transform:rotate(10deg) translate(1px,1px)}100%{transform:rotate(0) translate(0)}}
+@media(prefers-reduced-motion:reduce){.acc-cover .acc-tool-button,.acc-cover .acc-support,.acc-edit-button svg,.acc-settings-button svg,.acc-support-icon{transition:none;animation:none}.acc-edit-button:hover svg{animation:none}.acc-settings-button:hover svg{transform:none}}
+
 .acc-profile{text-align:center;padding-top:0}.acc-profile>h1{margin:10px 0 2px;font-size:24px}.acc-profile>p{color:#666;margin:3px}
 .acc-avatar{position:relative;width:108px;height:108px;margin:-54px auto 0;border-radius:50%;border:5px solid #fff;background:#fff1cf;display:grid;place-items:center;font:900 46px Manrope,sans-serif;color:#d98a00}
 .acc-follow,.acc-actions{display:flex;border:1px solid #ddd;border-radius:12px;margin-top:20px}
