@@ -16,7 +16,7 @@ export default function Welcome() {
   const Icon = slide.icon
 
   return (
-    <main className="onboarding">
+    <main className={"onboarding onboarding-step-" + (step + 1)}>
       <header className="onboarding-top"><span className="brand-mark">mundi<span>.</span></span><button className="skip-link" onClick={() => navigate('/login')}>Saltar</button></header>
       <section className="onboarding-content">
         <div key={'art-' + step} className={'onboarding-art ' + slide.art} aria-hidden="true">
