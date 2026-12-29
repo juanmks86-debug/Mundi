@@ -737,3 +737,29 @@
 .header-profile{width:38px;height:38px;padding:2px;border:2px solid #fff9;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 2px 10px #0002;display:grid;place-items:center;flex:0 0 38px}
 .header-profile img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .header-profile:focus-visible{outline:3px solid #f4b54a;outline-offset:3px}
+
+
+/* MUNDI · bienvenida animada de 5 segundos después del acceso */
+.mundi-entry-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 38%,#fff8ed 0,#ffead8 48%,#f7d6bd 100%);color:#34271f;animation:mundi-entry-fade-in .45s ease both}
+.mundi-entry-content{width:min(100%,440px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:mundi-entry-content-in .65s cubic-bezier(.2,.8,.2,1) both}
+.mundi-entry-logo{font:900 clamp(52px,12vw,76px)/1 Manrope,sans-serif;letter-spacing:-5px;color:#30271f;text-shadow:0 8px 25px #8b51231c}
+.mundi-entry-logo span{color:#e47d35}
+.mundi-entry-orbit{position:relative;width:154px;height:154px;margin:26px 0 18px;border:1px solid #e8b98e;border-radius:50%;display:grid;place-items:center;animation:mundi-entry-rotate 12s linear infinite}
+.mundi-entry-orbit:before,.mundi-entry-orbit:after{content:"";position:absolute;border:1px dashed #e6b48a;border-radius:50%;inset:13px}
+.mundi-entry-orbit:after{inset:31px;border-style:solid;opacity:.6}
+.mundi-entry-orbit b{width:70px;height:70px;display:grid;place-items:center;border-radius:23px;background:#fffaf4;box-shadow:0 9px 24px #a75c2b20;font-size:34px;animation:mundi-entry-center 1.8s ease-in-out infinite}
+.mundi-entry-orbit i{position:absolute;z-index:1;width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#fff;font-style:normal;font-size:20px;box-shadow:0 4px 13px #8e51251c}
+.mundi-entry-orbit i:nth-child(1){top:0;left:59px}.mundi-entry-orbit i:nth-child(2){right:0;bottom:31px}.mundi-entry-orbit i:nth-child(3){left:0;bottom:31px}
+.mundi-entry-kicker{margin:8px 0 9px;color:#c16a31;font-size:10px;font-weight:900;letter-spacing:2px}
+.mundi-entry-content h1{max-width:390px;margin:0;color:#34271f;font:900 clamp(25px,6vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-1px}
+.mundi-entry-message{margin:12px 0 24px;color:#806c5c;font-size:14px}
+.mundi-entry-progress{width:min(230px,75%);height:5px;border-radius:20px;overflow:hidden;background:#e9cdb5}
+.mundi-entry-progress span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d96e2b,#f2b05b);transform:scaleX(0);transform-origin:left;animation:mundi-entry-progress-fill 5s linear forwards}
+.mundi-entry-content>small{margin-top:11px;color:#a17e63;font-size:10px;font-weight:800;letter-spacing:1px}
+.auth-submit:disabled{opacity:.75;cursor:wait;transform:none}
+@keyframes mundi-entry-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes mundi-entry-content-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mundi-entry-rotate{to{transform:rotate(360deg)}}
+@keyframes mundi-entry-center{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes mundi-entry-progress-fill{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.mundi-entry-screen,.mundi-entry-content,.mundi-entry-orbit,.mundi-entry-orbit b{animation:none}.mundi-entry-progress span{animation:none;transform:scaleX(1)}}
