@@ -30,7 +30,7 @@ export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSe
     <div className="acc-page acc-profile">
       <div className="acc-avatar">{name.charAt(0).toUpperCase()}</div>
       <h1>{name}</h1><p>@{handle}</p>{bio && <p>{bio}</p>}
-      <div className="acc-follow"><span><b>{following}</b> Seguidos</span><span><b>0</b> Seguidores</span></div>
+      <div className="acc-follow"><span><b>128</b> Seguidos</span><span><b>346</b> Seguidores</span></div><small className="acc-follow-demo">Cifras ilustrativas · DEMO</small>
       <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong>{new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(readSavings().balance)}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
       <div className="acc-actions">{[['🛒', 'Compras'], ['⭐', 'Calificaciones'], ['🎁', 'Premios']].map(([icon, label]) =>
         <button key={label} onClick={() => onAction(label)}><i>{icon}</i>{label}</button>)}</div>
