@@ -819,3 +819,27 @@
 .auth-food-art span:nth-child(3){transform:rotate(-3deg)}
 .auth-food-art span:hover{transform:translateY(-6px) rotate(0) scale(1.05);box-shadow:0 16px 32px rgba(86,58,33,.14)}
 @media(prefers-reduced-motion:reduce){.auth-food-art span{transition:none}}
+
+
+/* MUNDI · círculos decorativos visibles en el fondo del login */
+.auth-visual{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(255,255,255,.72) 0 54px,transparent 55px),
+    radial-gradient(circle at 78% 33%,rgba(231,155,103,.16) 0 25px,transparent 26px),
+    radial-gradient(circle at 12% 76%,rgba(255,255,255,.58) 0 42px,transparent 43px),
+    radial-gradient(circle at 91% 82%,rgba(225,151,101,.18) 0 76px,transparent 77px),
+    radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.9),transparent 34%),
+    radial-gradient(ellipse at 82% 72%,rgba(255,255,255,.52),transparent 36%),
+    linear-gradient(145deg,#fff8ef 0%,#f8e6d5 52%,#f2d8c3 100%);
+}
+.auth-visual:before{
+  width:190px;height:190px;top:45%;left:auto;right:8%;
+  border:1px solid rgba(210,139,91,.22);
+  background:rgba(255,255,255,.16);
+  box-shadow:0 0 0 18px rgba(255,255,255,.10),0 0 0 38px rgba(225,151,101,.07);
+}
+.auth-visual:after{
+  width:340px;height:340px;right:-170px;bottom:-170px;
+  border:1px solid rgba(210,139,91,.2);
+  box-shadow:0 0 0 22px rgba(255,255,255,.12),0 0 0 48px rgba(225,151,101,.08);
+}
