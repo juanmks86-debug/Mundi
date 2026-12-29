@@ -866,3 +866,13 @@
 .acc-savings-counter{font-variant-numeric:tabular-nums;letter-spacing:-1.1px;transform-origin:left center;animation:acc-savings-count-in .55s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 3px 14px rgba(247,168,35,.18)}
 @keyframes acc-savings-count-in{0%{opacity:.25;transform:translateY(8px) scale(.96);filter:blur(2px)}65%{opacity:1;transform:translateY(-1px) scale(1.015);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.acc-savings-counter{animation:none}}
+
+
+/* MUNDI · cerdito de ahorros con rebote y destellos al entrar al perfil */
+.acc-savings-piggy{position:relative;display:grid;place-items:center;isolation:isolate;transform-origin:50% 78%;animation:acc-piggy-bounce 1.15s cubic-bezier(.2,.75,.25,1) both}
+.acc-savings-piggy:before,.acc-savings-piggy:after{content:"✦";position:absolute;z-index:-1;color:#f2b64b;font-style:normal;font-size:15px;opacity:0;pointer-events:none}
+.acc-savings-piggy:before{top:-9px;right:-12px;animation:acc-piggy-sparkle .85s .18s ease-out both}
+.acc-savings-piggy:after{bottom:1px;left:-13px;font-size:11px;animation:acc-piggy-sparkle .8s .32s ease-out both}
+@keyframes acc-piggy-bounce{0%{transform:translateY(9px) scale(.72) rotate(-9deg);filter:drop-shadow(0 0 0 rgba(242,182,75,0))}38%{transform:translateY(-7px) scale(1.16) rotate(6deg);filter:drop-shadow(0 4px 8px rgba(242,182,75,.35))}62%{transform:translateY(2px) scale(.96) rotate(-3deg)}80%{transform:translateY(-2px) scale(1.04) rotate(2deg)}100%{transform:translateY(0) scale(1) rotate(0);filter:drop-shadow(0 2px 5px rgba(242,182,75,.18))}}
+@keyframes acc-piggy-sparkle{0%{opacity:0;transform:scale(.25) rotate(-35deg)}35%{opacity:1;transform:scale(1.2) rotate(15deg)}100%{opacity:0;transform:scale(.65) rotate(55deg)}}
+@media(prefers-reduced-motion:reduce){.acc-savings-piggy,.acc-savings-piggy:before,.acc-savings-piggy:after{animation:none}}
