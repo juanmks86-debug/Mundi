@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "MUNDI | Descubrí tu lugar",
+  "short_name": "MUNDI",
+  "description": "Restaurantes, sabores y experiencias para disfrutar cerca tuyo.",
+  "lang": "es-AR",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#fff7ef",
+  "theme_color": "#f7e5d4",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    { "src": "/mundi-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
