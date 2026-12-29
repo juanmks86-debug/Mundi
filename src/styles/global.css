@@ -763,3 +763,11 @@
 @keyframes mundi-entry-center{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes mundi-entry-progress-fill{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.mundi-entry-screen,.mundi-entry-content,.mundi-entry-orbit,.mundi-entry-orbit b{animation:none}.mundi-entry-progress span{animation:none;transform:scaleX(1)}}
+
+/* MUNDI · animación Lottie gastronómica de bienvenida */
+.mundi-entry-animation{position:relative;width:min(88vw,420px);height:300px;margin:10px 0 8px;display:grid;place-items:center;overflow:visible}
+.mundi-entry-animation svg{position:relative;z-index:1;width:100%!important;height:100%!important;overflow:visible}
+.mundi-entry-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(38px,9vw,64px);letter-spacing:2px;animation:mundi-entry-center 1.8s ease-in-out infinite}
+.mundi-entry-animation.is-ready .mundi-entry-fallback{display:none}
+@media(max-width:560px){.mundi-entry-animation{height:245px;margin:4px 0}}
+@media(prefers-reduced-motion:reduce){.mundi-entry-fallback{animation:none}}
