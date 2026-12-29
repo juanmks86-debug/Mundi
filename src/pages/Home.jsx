@@ -99,7 +99,34 @@ export default function Home() {
  const openProduct=products.find(x=>x.id===openId)
  const emptyFav=active==='Favoritos'&&((favoriteView==='locales'&&!favoriteRestaurants.length)||(favoriteView==='productos'&&!favoriteProducts.length))
  function goOffers(){selectNav('Inicio');setTimeout(()=>document.getElementById('mundi-hot')?.scrollIntoView({behavior:'smooth'}),300)}
- function toggleFavorite(id){const removing=favorites.includes(id);setFavorites(old=>removing?old.filter(x=>x!==id):[...old,id]);setFavoriteNotice(removing?'Eliminado de favoritos':'Agregado a favoritos');window.clearTimeout(window.__mundiFavoriteToast);window.__mundiFavoriteToast=window.setTimeout(()=>setFavoriteNotice(''),1900)}
+ function playFavoriteSound(adding){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   const audio=new AudioCtx();
+   const now=audio.currentTime;
+   const notes=adding?[{frequency:880,delay:0},{frequency:1174.66,delay:0.055}]:[{frequency:740,delay:0}];
+   notes.forEach(({frequency,delay})=>{
+    const oscillator=audio.createOscillator();
+    const gain=audio.createGain();
+    const start=now+delay;
+    oscillator.type='sine';
+    oscillator.frequency.setValueAtTime(frequency,start);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency*1.12,start+0.075);
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.035,start+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.13);
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start+0.14);
+    oscillator.onended=()=>{if(audio.state!=='closed'&&audio.currentTime>=now+0.2)audio.close().catch(()=>{})};
+   });
+   if(!notes.length)audio.close().catch(()=>{});
+   window.setTimeout(()=>{if(audio.state!=='closed')audio.close().catch(()=>{})},350);
+  }catch{}
+ }
+ function toggleFavorite(id){const removing=favorites.includes(id);playFavoriteSound(!removing);setFavorites(old=>removing?old.filter(x=>x!==id):[...old,id]);setFavoriteNotice(removing?'Eliminado de favoritos':'Agregado a favoritos');window.clearTimeout(window.__mundiFavoriteToast);window.__mundiFavoriteToast=window.setTimeout(()=>setFavoriteNotice(''),1900)}
  function playNavSound(){
   try{
    const AudioCtx=window.AudioContext||window.webkitAudioContext;
