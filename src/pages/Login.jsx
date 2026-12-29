@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Eye, EyeOff, Utensils, Mail, Lock, CircleHelp } from 'lucide-react'
 
@@ -19,7 +19,49 @@ export default function Login() {
   const [error, setError] = useState('')
   const [help, setHelp] = useState(false)
   const [entering, setEntering] = useState(false)
+  const [animationReady, setAnimationReady] = useState(false)
+  const [animationFailed, setAnimationFailed] = useState(false)
+  const animationContainer = useRef(null)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!entering) return undefined
+    let animation
+    let script
+    let cancelled = false
+    const startAnimation = () => {
+      if (cancelled || !window.lottie || !animationContainer.current) return
+      try {
+        animation = window.lottie.loadAnimation({
+          container: animationContainer.current,
+          renderer: 'svg',
+          loop: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          autoplay: true,
+          path: '/animations/Food.json',
+          rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+        })
+        animation.addEventListener('DOMLoaded', () => setAnimationReady(true))
+        animation.addEventListener('data_failed', () => setAnimationFailed(true))
+      } catch {
+        setAnimationFailed(true)
+      }
+    }
+    if (window.lottie) {
+      startAnimation()
+    } else {
+      script = document.createElement('script')
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js'
+      script.async = true
+      script.onload = startAnimation
+      script.onerror = () => setAnimationFailed(true)
+      document.head.appendChild(script)
+    }
+    return () => {
+      cancelled = true
+      if (animation) animation.destroy()
+      if (script) script.onload = null
+    }
+  }, [entering])
 
   async function submit(event) {
     event.preventDefault()
@@ -64,7 +106,7 @@ export default function Login() {
   {entering && <div className="mundi-entry-screen" role="status" aria-live="polite">
     <div className="mundi-entry-content">
       <div className="mundi-entry-logo">mundi<span>.</span></div>
-      <div className="mundi-entry-orbit" aria-hidden="true"><i>🍕</i><i>🍔</i><i>🥑</i><b>🍽️</b></div>
+      <div className={"mundi-entry-animation" + (animationReady ? " is-ready" : "")} ref={animationContainer} aria-label="Animación gastronómica de MUNDI">{(!animationReady || animationFailed) && <span className="mundi-entry-fallback" aria-hidden="true">🍔　🍟　🥞</span>}</div>
       <p className="mundi-entry-kicker">TU MUNDO GASTRONÓMICO</p>
       <h1>¡Qué bueno tenerte de vuelta!</h1>
       <p className="mundi-entry-message">Estamos preparando algo rico para vos...</p>
