@@ -773,3 +773,12 @@
 .mundi-entry-animation.is-ready .mundi-entry-fallback{display:none}
 @media(max-width:560px){.mundi-entry-animation{width:min(72vw,250px);margin:8px 0 16px}}
 @media(prefers-reduced-motion:reduce){.mundi-entry-fallback{animation:none}}
+
+
+/* MUNDI · acceso a demo compacto */
+.demo-access-compact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 18px;padding:0;border:0;background:transparent}
+.demo-access-hint{font-size:11px;color:#99948b}
+.demo-access-compact .demo-fill-button{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #f0d7c0;border-radius:999px;background:#fff8f0;color:#a6531d;font-size:10px;white-space:nowrap}
+.demo-access-compact .demo-fill-button:hover{background:#f8e8d7;transform:translateY(-2px);box-shadow:0 5px 14px #b96d3020}
+.demo-access-compact .demo-fill-button:active{transform:scale(.97)}
+@media(max-width:760px){.demo-access-compact{margin:15px 0 17px}}
