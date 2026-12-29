@@ -432,7 +432,7 @@
 .acc-avatar{position:relative;width:108px;height:108px;margin:-54px auto 0;border-radius:50%;border:5px solid #fff;background:#fff1cf;display:grid;place-items:center;font:900 46px Manrope,sans-serif;color:#d98a00}
 .acc-follow,.acc-actions{display:flex;border:1px solid #ddd;border-radius:12px;margin-top:20px}
 .acc-follow span{flex:1;padding:16px;color:#777}.acc-follow span+span{border-left:1px solid #ddd}.acc-follow b{color:#c17c00}
-.acc-savings{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fbfaf8;border:1px solid #f0eeea;border-radius:16px;padding:18px 24px;margin-top:24px}
+.acc-savings{width:100%;font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fbfaf8;border:1px solid #f0eeea;border-radius:16px;padding:18px 24px;margin-top:24px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.acc-savings:hover{transform:translateY(-2px);border-color:#f4c77c;box-shadow:0 10px 24px #9a6b1715}.acc-savings:active{transform:scale(.985)}.acc-savings:focus-visible{outline:3px solid #e9a23b;outline-offset:3px}
 .acc-savings small,.acc-savings strong,.acc-savings span{display:block}.acc-savings strong{font-size:34px;color:#f7a823}.acc-savings i{font-size:62px;font-style:normal}
 .acc-actions{margin-top:12px}.acc-actions button{flex:1;border:0;background:none;padding:14px 4px;font-weight:800;font-size:13px}.acc-actions button+button{border-left:1px solid #ddd}.acc-actions i{display:block;font-size:30px;font-style:normal;margin-bottom:6px}
 
@@ -683,6 +683,7 @@
 .acc-rating-picker button{border:0;background:#fff8e8;color:#d99a22;border-radius:9px;width:42px;height:40px;display:grid;place-items:center}
 .acc-rating-picker button[aria-pressed=true]{background:#fff0c9}
 .acc-review-submit{border:0;border-radius:12px;background:#29251f;color:#fff;padding:14px;font-weight:800;margin-top:5px}
+.acc-savings-detail{display:grid;gap:7px;padding:24px 20px;margin:8px 0 20px;border-radius:18px;background:linear-gradient(135deg,#fff5df,#fffaf0);border:1px solid #f2dfbd}.acc-savings-detail small{font-size:11px;font-weight:900;letter-spacing:1.1px;color:#9b752e}.acc-savings-detail strong{font:900 clamp(30px,7vw,42px) Manrope,sans-serif;color:#e89a22;animation:acc-money-pop .65s ease both}.acc-savings-detail span{font-size:12px;color:#8b7b65}.acc-saving-entry{font-weight:900;color:#2e9867}.acc-savings-detail+ .acc-section-intro{margin-top:14px}@keyframes acc-money-pop{from{opacity:.5;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .acc-review-list h2{font:800 18px Manrope,sans-serif;display:flex;align-items:center;gap:9px}
 .acc-review-list h2 span{font:700 12px sans-serif;background:#f2eee8;border-radius:20px;padding:4px 8px}
 .acc-review-card{position:relative;padding:16px;margin:12px 0;border:1px solid #eee8e1;border-radius:14px;background:#fff}
