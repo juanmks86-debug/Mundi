@@ -765,9 +765,11 @@
 @media(prefers-reduced-motion:reduce){.mundi-entry-screen,.mundi-entry-content,.mundi-entry-orbit,.mundi-entry-orbit b{animation:none}.mundi-entry-progress span{animation:none;transform:scaleX(1)}}
 
 /* MUNDI · animación Lottie gastronómica de bienvenida */
-.mundi-entry-animation{position:relative;width:min(88vw,420px);height:300px;margin:10px 0 8px;display:grid;place-items:center;overflow:visible}
-.mundi-entry-animation svg{position:relative;z-index:1;width:100%!important;height:100%!important;overflow:visible}
+.mundi-entry-animation{position:relative;width:min(76vw,290px);aspect-ratio:1;height:auto;margin:14px 0 20px;display:grid;place-items:center;overflow:hidden;border-radius:50%;isolation:isolate;background:radial-gradient(circle at 50% 38%,#fffdf8 0%,#fff1df 62%,#f8d8ba 100%);border:5px solid rgba(255,255,255,.88);box-shadow:0 16px 42px rgba(129,76,38,.16),inset 0 0 0 1px rgba(220,145,88,.22)}
+.mundi-entry-animation:before{content:"";position:absolute;inset:9px;border:1px dashed rgba(213,132,73,.35);border-radius:50%;pointer-events:none;z-index:2}
+.mundi-entry-animation svg{position:relative;z-index:1;width:100%!important;height:100%!important;overflow:hidden}
+.mundi-entry-animation .mundi-entry-fallback{z-index:1}
 .mundi-entry-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(38px,9vw,64px);letter-spacing:2px;animation:mundi-entry-center 1.8s ease-in-out infinite}
 .mundi-entry-animation.is-ready .mundi-entry-fallback{display:none}
-@media(max-width:560px){.mundi-entry-animation{height:245px;margin:4px 0}}
+@media(max-width:560px){.mundi-entry-animation{width:min(72vw,250px);margin:8px 0 16px}}
 @media(prefers-reduced-motion:reduce){.mundi-entry-fallback{animation:none}}
