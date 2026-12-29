@@ -47,7 +47,7 @@ export function ProfileView({ name, handle, bio, onHelp, onEdit, onSettings, onA
       <div className="acc-avatar"><span>{name.charAt(0).toUpperCase()}</span><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil de demostración" onError={e=>{e.currentTarget.style.display='none'}}/><small>DEMO</small></div>
       <h1>{name}</h1><p>@{handle}</p>{bio && <p>{bio}</p>}
       <div className="acc-follow"><span><b>128</b> Seguidos</span><span><b>346</b> Seguidores</span></div><small className="acc-follow-demo">Cifras ilustrativas · DEMO</small>
-      <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong className="acc-savings-counter" aria-live="off">{formattedSavings}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
+      <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong className="acc-savings-counter" aria-live="off">{formattedSavings}</strong><span>¡Seguí sumando ahorros!</span></div><i className="acc-savings-piggy" aria-hidden="true">🐷</i></button>
       <div className="acc-actions">{[['🛒', 'Compras'], ['⭐', 'Calificaciones'], ['🎁', 'Premios']].map(([icon, label]) =>
         <button key={label} onClick={() => onAction(label)}><i>{icon}</i>{label}</button>)}</div>
     </div>
