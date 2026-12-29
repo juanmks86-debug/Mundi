@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react'
 import { ProductRows } from './ProductView'
-import { ArrowLeft, Bell, ChevronRight, CreditCard, FileText, Headphones, LogOut, MapPin, MessageSquare, Pencil, Settings, Store, UserRound, UserPlus } from 'lucide-react'
+import { ArrowLeft, Bell, ChevronRight, CreditCard, FileText, Gift, Headphones, LogOut, MapPin, MessageSquare, Pencil, Settings, ShoppingBag, Star, Store, UserRound, UserPlus } from 'lucide-react'
 
 function Back({ onClick }) {
   return <button className="acc-back" aria-label="Volver" onClick={onClick}><ArrowLeft /></button>
@@ -35,6 +36,67 @@ export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSe
         <button key={label} onClick={() => onAction(label)}><i>{icon}</i>{label}</button>)}</div>
     </div>
   </>
+}
+
+
+export function ProfileSectionView({ section, onBack }) {
+  const [reviews, setReviews] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('mundi-profile-reviews') || '[]') } catch { return [] }
+  })
+  const [place, setPlace] = useState('')
+  const [comment, setComment] = useState('')
+  const [rating, setRating] = useState(5)
+  useEffect(() => { localStorage.setItem('mundi-profile-reviews', JSON.stringify(reviews)) }, [reviews])
+  const isPurchases = section === 'Compras'
+  const isReviews = section === 'Calificaciones'
+  return <section className="acc-page acc-subpage">
+    <Back onClick={onBack} />
+    <div className="acc-subpage-heading">
+      <span className={isPurchases ? 'acc-section-icon purchases' : isReviews ? 'acc-section-icon reviews' : 'acc-section-icon rewards'}>
+        {isPurchases ? <ShoppingBag /> : isReviews ? <Star /> : <Gift />}
+      </span>
+      <div><small>MI CUENTA</small><h1>{section}</h1></div>
+    </div>
+    {isPurchases && <div className="acc-empty acc-section-empty">
+      <span aria-hidden="true">🛍️</span><h2>Todavía no tenés compras</h2>
+      <p>Cuando MUNDI incorpore pedidos reales, vas a poder consultar acá tu historial, los locales y el detalle de cada compra.</p>
+      <small className="acc-demo-note">Esta versión es una demostración: no procesa pedidos ni pagos.</small>
+    </div>}
+    {isReviews && <>
+      <div className="acc-section-intro"><strong>Compartí tu experiencia</strong><p>Registrá una opinión sobre un local. Se guarda únicamente en este navegador y no se verifica como compra.</p></div>
+      <form className="acc-review-form" onSubmit={e => {
+        e.preventDefault()
+        if (!place.trim() || !comment.trim()) return
+        setReviews(current => [{ id: Date.now(), place: place.trim(), comment: comment.trim(), rating, date: new Date().toLocaleDateString('es-AR') }, ...current])
+        setPlace(''); setComment(''); setRating(5)
+      }}>
+        <label htmlFor="acc-review-place">Nombre del local</label>
+        <input id="acc-review-place" value={place} onChange={e => setPlace(e.target.value)} placeholder="Ej. La Bonanza" maxLength={60} required />
+        <span className="acc-review-label">Tu calificación</span>
+        <div className="acc-rating-picker" role="group" aria-label="Elegir calificación">
+          {[1,2,3,4,5].map(value => <button key={value} type="button" aria-label={value + ' estrellas'} aria-pressed={rating === value} onClick={() => setRating(value)}><Star fill={value <= rating ? 'currentColor' : 'none'} /></button>)}
+        </div>
+        <label htmlFor="acc-review-comment">Tu comentario</label>
+        <textarea id="acc-review-comment" value={comment} onChange={e => setComment(e.target.value)} placeholder="¿Qué te pareció la comida o la atención?" rows={3} maxLength={400} required />
+        <button className="acc-review-submit" type="submit">Publicar calificación</button>
+      </form>
+      <div className="acc-review-list"><h2>Mis calificaciones <span>{reviews.length}</span></h2>
+        {reviews.length ? reviews.map(review => <article className="acc-review-card" key={review.id}>
+          <div><strong>{review.place}</strong><small>{review.date}</small></div>
+          <div className="acc-review-stars" aria-label={review.rating + ' de 5 estrellas'}>{[1,2,3,4,5].map(n => <Star key={n} size={15} fill={n <= review.rating ? 'currentColor' : 'none'} />)}</div>
+          <p>{review.comment}</p><small className="acc-demo-note">Opinión personal · no verificada</small>
+          <button type="button" className="acc-review-delete" onClick={() => setReviews(current => current.filter(item => item.id !== review.id))}>Eliminar</button>
+        </article>) : <div className="acc-section-empty compact"><span aria-hidden="true">⭐</span><strong>Aún no publicaste calificaciones</strong><p>Tu primera opinión puede ayudar a otros a elegir.</p></div>}
+      </div>
+    </>}
+    {!isPurchases && !isReviews && <div className="acc-rewards-panel">
+      <div className="acc-points"><Gift size={30}/><small>TUS PUNTOS</small><strong>0</strong><span>Puntos disponibles</span></div>
+      <h2>¡Cada experiencia puede sumar!</h2>
+      <p>El programa de premios todavía no está activo. En una próxima etapa podrás acumular puntos y consultar recompensas y canjes.</p>
+      <div className="acc-reward-progress"><span>Progreso de recompensas</span><strong>0%</strong><div><i /></div></div>
+      <small className="acc-demo-note">No se acreditan puntos ni se realizan canjes en esta demo.</small>
+    </div>}
+  </section>
 }
 
 export function SettingsView({ onBack, onEdit, onSoon, onLogout }) {
