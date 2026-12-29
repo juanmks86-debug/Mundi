@@ -28,7 +28,7 @@ export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSe
       <div><button className="acc-tool-button acc-edit-button" aria-label="Editar perfil" onClick={onEdit}><Pencil size={20} /></button><button className="acc-tool-button acc-settings-button" aria-label="Configuración" onClick={onSettings}><Settings size={20} /></button></div>
     </div>
     <div className="acc-page acc-profile">
-      <div className="acc-avatar">{name.charAt(0).toUpperCase()}</div>
+      <div className="acc-avatar"><span>{name.charAt(0).toUpperCase()}</span><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil de demostración" onError={e=>{e.currentTarget.style.display='none'}}/><small>DEMO</small></div>
       <h1>{name}</h1><p>@{handle}</p>{bio && <p>{bio}</p>}
       <div className="acc-follow"><span><b>128</b> Seguidos</span><span><b>346</b> Seguidores</span></div><small className="acc-follow-demo">Cifras ilustrativas · DEMO</small>
       <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong>{new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(readSavings().balance)}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
