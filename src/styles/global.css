@@ -720,3 +720,12 @@
 @keyframes acc-section-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){.acc-actions button{font-size:11px;padding:13px 2px}.acc-subpage-heading h1{font-size:25px}.acc-review-form{padding:14px}}
 @media(prefers-reduced-motion:reduce){.acc-actions i,.acc-actions button,.acc-subpage{animation:none;transition:none}}
+
+
+/* Selector de ciudad en el buscador principal */
+.city-selector{position:relative;display:flex;align-items:center;min-width:0;flex:0 1 auto}
+.city-selector select{appearance:none;-webkit-appearance:none;max-width:180px;min-width:0;border:0;outline:0;background:transparent;color:#444;font:700 12px 'DM Sans',sans-serif;padding:8px 23px 8px 0;cursor:pointer}
+.city-selector select:focus-visible{border-radius:7px;box-shadow:0 0 0 3px #ed873333}
+.city-selector-chevron{position:absolute;right:5px;width:13px;height:13px;color:#e38438;pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){.city-selector select{max-width:135px;font-size:11px}}
