@@ -100,7 +100,28 @@ export default function Home() {
  const emptyFav=active==='Favoritos'&&((favoriteView==='locales'&&!favoriteRestaurants.length)||(favoriteView==='productos'&&!favoriteProducts.length))
  function goOffers(){selectNav('Inicio');setTimeout(()=>document.getElementById('mundi-hot')?.scrollIntoView({behavior:'smooth'}),300)}
  function toggleFavorite(id){const removing=favorites.includes(id);setFavorites(old=>removing?old.filter(x=>x!==id):[...old,id]);setFavoriteNotice(removing?'Eliminado de favoritos':'Agregado a favoritos');window.clearTimeout(window.__mundiFavoriteToast);window.__mundiFavoriteToast=window.setTimeout(()=>setFavoriteNotice(''),1900)}
- function selectNav(label){setNotice('');setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
+ function playNavSound(){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   const audio=new AudioCtx();
+   const oscillator=audio.createOscillator();
+   const gain=audio.createGain();
+   const now=audio.currentTime;
+   oscillator.type='sine';
+   oscillator.frequency.setValueAtTime(620,now);
+   oscillator.frequency.exponentialRampToValueAtTime(880,now+0.055);
+   gain.gain.setValueAtTime(0.0001,now);
+   gain.gain.exponentialRampToValueAtTime(0.045,now+0.012);
+   gain.gain.exponentialRampToValueAtTime(0.0001,now+0.105);
+   oscillator.connect(gain);
+   gain.connect(audio.destination);
+   oscillator.start(now);
+   oscillator.stop(now+0.11);
+   oscillator.onended=()=>audio.close().catch(()=>{});
+  }catch{}
+ }
+ function selectNav(label){playNavSound();setNotice('');setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
  const visibleRestaurants=showAll?filtered:filtered.slice(0,6)
  const showSearchResults=(Boolean(query.trim())||category!=='Todos')&&!(parseQuery(query).active&&!filtered.length)
   
