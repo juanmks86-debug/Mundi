@@ -5,6 +5,46 @@ import { ArrowLeft, Eye, EyeOff, Utensils, Mail, Lock, CircleHelp } from 'lucide
 const DEMO_USERNAME = '@juanflores29776'
 const DEMO_PASSWORD = 'PatoFeliz12@'
 
+function playMundiWelcomeSound() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext
+    if (!AudioContextClass) return
+    const context = new AudioContextClass()
+    const master = context.createGain()
+    master.gain.setValueAtTime(0.0001, context.currentTime)
+    master.gain.exponentialRampToValueAtTime(0.16, context.currentTime + 0.18)
+    master.gain.setValueAtTime(0.16, context.currentTime + 3.9)
+    master.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 5)
+    master.connect(context.destination)
+
+    const notes = [
+      { time: 0.05, frequency: 523.25, duration: 1.15 },
+      { time: 0.62, frequency: 659.25, duration: 1.15 },
+      { time: 1.25, frequency: 783.99, duration: 1.35 },
+      { time: 2.05, frequency: 659.25, duration: 1.1 },
+      { time: 2.72, frequency: 783.99, duration: 1.15 },
+      { time: 3.38, frequency: 1046.5, duration: 1.45 },
+    ]
+    notes.forEach(({ time, frequency, duration }) => {
+      const start = context.currentTime + time
+      const tone = context.createOscillator()
+      const volume = context.createGain()
+      tone.type = 'sine'
+      tone.frequency.setValueAtTime(frequency, start)
+      volume.gain.setValueAtTime(0.0001, start)
+      volume.gain.exponentialRampToValueAtTime(0.42, start + 0.035)
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+      tone.connect(volume)
+      volume.connect(master)
+      tone.start(start)
+      tone.stop(start + duration + 0.03)
+    })
+    window.setTimeout(() => context.close().catch(() => {}), 5400)
+  } catch {
+    // El sonido es decorativo: si el navegador lo bloquea, el ingreso continúa normalmente.
+  }
+}
+
 async function hashPassword(value) {
   const bytes = new TextEncoder().encode(value)
   const digest = await crypto.subtle.digest('SHA-256', bytes)
@@ -98,6 +138,7 @@ export default function Login() {
       localStorage.removeItem('mundi-demo-user')
       localStorage.removeItem('mundi-demo-name')
     }
+    playMundiWelcomeSound()
     setEntering(true)
     window.setTimeout(() => navigate('/inicio'), 5000)
   }
