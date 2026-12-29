@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, CheckCircle2, Clock3, MapPin, PackageCheck, Store, Truck, WalletCards } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Store, Truck, WalletCards } from 'lucide-react'
 import { amount, money } from '../utils/money'
 
 const DEMO_PAYMENTS = ['Mercado Pago (simulado)', 'Tarjeta (simulada)', 'Efectivo al retirar (simulado)']
