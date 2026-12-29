@@ -6,11 +6,11 @@ function Back({ onClick }) {
   return <button className="acc-back" aria-label="Volver" onClick={onClick}><ArrowLeft /></button>
 }
 
-export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onPlaces }) {
+export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onPlaces, onCheckout }) {
   if (items.length) return <section className="acc-page">
     <Back onClick={onBack} /><h1>Carrito</h1>
     <ProductRows items={items} onOpen={onOpen} action={p => <button className="pv-toggle" onClick={() => onRemove(p.id)}>Quitar</button>} />
-    <h2>Total: {total}</h2><p>Demostración: no se cobra ni se envía ningún pedido.</p>
+    <h2>Total: {total}</h2><p>Compra 100% demostrativa: no se cobra ni se envía ningún pedido real.</p><button className="order-confirm-button" onClick={onCheckout}>Continuar con la compra</button>
   </section>
   return <section className="acc-page acc-cart">
     <Back onClick={onBack} /><h1>Carrito</h1>
@@ -92,7 +92,7 @@ function SavingsView({ onBack }) {
   </section>
 }
 
-export function ProfileSectionView({ section, onBack }) {
+export function ProfileSectionView({ section, onBack, orders = [] }) {
   const [reviews, setReviews] = useState(() => {
     try { return JSON.parse(localStorage.getItem('mundi-profile-reviews') || '[]') } catch { return [] }
   })
@@ -111,11 +111,7 @@ export function ProfileSectionView({ section, onBack }) {
       </span>
       <div><small>MI CUENTA</small><h1>{section}</h1></div>
     </div>
-    {isPurchases && <div className="acc-empty acc-section-empty">
-      <span aria-hidden="true">🛍️</span><h2>Todavía no tenés compras</h2>
-      <p>Cuando MUNDI incorpore pedidos reales, vas a poder consultar acá tu historial, los locales y el detalle de cada compra.</p>
-      <small className="acc-demo-note">Esta versión es una demostración: no procesa pedidos ni pagos.</small>
-    </div>}
+    {isPurchases && (orders.length ? <div className="demo-purchase-history">{orders.map(order=><article className="order-admin-card" key={order.id}><div className="order-admin-top"><div><small>{new Date(order.createdAt).toLocaleString('es-AR')}</small><strong>Código #{order.code}</strong></div><span>{order.status}</span></div>{order.items.map(item=><small key={item.id}>{item.qty} × {item.name} · {item.place}</small>)}<strong>{new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(order.total)}</strong><p>{order.delivery==='pickup'?'Retiro en el local':'Delivery simulado'} · {order.payment}</p><small className="acc-demo-note">Compra ficticia · DEMO</small></article>)}</div> : <div className="acc-empty acc-section-empty"><span aria-hidden="true">🛍️</span><h2>Todavía no tenés compras</h2><p>Cuando confirmes un pedido de demostración, vas a encontrar acá el código, el estado y el detalle.</p><small className="acc-demo-note">No se realizan cobros ni envíos reales.</small></div>)}
     {isReviews && <>
       <div className="acc-section-intro"><strong>Compartí tu experiencia</strong><p>Registrá una opinión sobre un local. Se guarda únicamente en este navegador y no se verifica como compra.</p></div>
       <form className="acc-review-form" onSubmit={e => {
@@ -153,11 +149,11 @@ export function ProfileSectionView({ section, onBack }) {
   </section>
 }
 
-export function SettingsView({ onBack, onEdit, onSoon, onLogout }) {
+export function SettingsView({ onBack, onEdit, onSoon, onLogout, onRestaurantPanel }) {
   const groups = [
     ['CUENTA', [[UserRound, 'Información personal', onEdit], [MapPin, 'Direcciones']]],
     ['PREFERENCIAS', [[CreditCard, 'Métodos de pago'], [Bell, 'Notificaciones']]],
-    ['OTROS', [[Store, 'Registrar mi negocio'], [MessageSquare, 'Envíanos tus comentarios'], [FileText, 'Términos y condiciones'], [LogOut, 'Cerrar sesión', onLogout]]],
+    ['OTROS', [[Store, 'Panel del restaurante (DEMO)', onRestaurantPanel], [Store, 'Registrar mi negocio'], [MessageSquare, 'Envíanos tus comentarios'], [FileText, 'Términos y condiciones'], [LogOut, 'Cerrar sesión', onLogout]]],
   ]
   return <section className="acc-page">
     <Back onClick={onBack} /><h1>Configuración</h1>
