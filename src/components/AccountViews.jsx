@@ -21,7 +21,7 @@ export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onP
   </section>
 }
 
-export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSettings, onAction }) {
+export function ProfileView({ name, handle, bio, onHelp, onEdit, onSettings, onAction }) {
   const savingsBalance = readSavings().balance
   const [animatedSavings, setAnimatedSavings] = useState(0)
   useEffect(() => {
@@ -59,7 +59,9 @@ function readSavings() {
   try {
     const saved = JSON.parse(localStorage.getItem('mundi-profile-savings') || 'null')
     if (saved && typeof saved.balance === 'number' && Array.isArray(saved.entries)) return saved
-  } catch {}
+  } catch {
+    // Si el almacenamiento está dañado, se utiliza el saldo inicial de demostración.
+  }
   return { balance: 100000, entries: [{ id: 'initial', amount: 100000, type: 'initial', date: new Date().toLocaleDateString('es-AR'), note: 'Saldo inicial de demostración' }] }
 }
 
