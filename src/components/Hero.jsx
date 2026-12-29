@@ -1,31 +1,6 @@
-import { useState } from 'react'
-import { Search, MapPin, ChevronDown } from 'lucide-react'
-
-const CITIES = ['Perico', 'Monterrico', 'El Carmen', 'Pampa Blanca', 'Alto Comedero']
-const CITY_STORAGE_KEY = 'mundi-selected-city'
-
-function getSavedCity() {
-  try {
-    const saved = localStorage.getItem(CITY_STORAGE_KEY)
-    return CITIES.includes(saved) ? saved : 'Perico'
-  } catch {
-    return 'Perico'
-  }
-}
+import { Search, MapPin } from 'lucide-react'
 
 function Hero() {
-  const [city, setCity] = useState(getSavedCity)
-
-  function handleCityChange(event) {
-    const nextCity = event.target.value
-    setCity(nextCity)
-    try {
-      localStorage.setItem(CITY_STORAGE_KEY, nextCity)
-    } catch {
-      // La selección sigue funcionando durante esta sesión.
-    }
-  }
-
   return (
     <section className="hero-section">
       <div className="hero-content">
@@ -43,16 +18,8 @@ function Hero() {
         </p>
 
         <div className="search-box">
-          <MapPin aria-hidden="true" />
-          <label className="city-selector">
-            <span className="sr-only">Elegir ciudad</span>
-            <select value={city} onChange={handleCityChange} aria-label="Elegir ciudad">
-              {CITIES.map((name) => (
-                <option key={name} value={name}>{name}, Jujuy</option>
-              ))}
-            </select>
-            <ChevronDown className="city-selector-chevron" aria-hidden="true" />
-          </label>
+          <MapPin />
+          <span>Perico, Jujuy</span>
           <input
             type="search"
             placeholder="¿Qué tenés ganas de comer?"
