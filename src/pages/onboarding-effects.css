@@ -177,3 +177,29 @@
     display: none;
   }
 }
+
+
+/* MUNDI · fondos pastel diferenciados para las tres pantallas de bienvenida */
+.onboarding{
+  position:relative;
+  isolation:isolate;
+  background-color:#fbfaf7;
+  background-image:radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.82),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(244,194,151,.28),transparent 42%),linear-gradient(145deg,#fff8f0 0%,#f9e6d5 100%);
+  transition:background-color .55s ease,background-image .55s ease;
+}
+.onboarding-step-2{
+  background-image:radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.88),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(173,194,151,.25),transparent 42%),linear-gradient(145deg,#f7faef 0%,#e5eddc 100%);
+}
+.onboarding-step-3{
+  background-image:radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.88),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(241,174,159,.25),transparent 42%),linear-gradient(145deg,#fff5f1 0%,#f5dfdc 100%);
+}
+.onboarding:before,.onboarding:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(1px);opacity:.55;
+}
+.onboarding:before{width:190px;height:190px;top:18%;right:-105px;background:rgba(255,255,255,.62)}
+.onboarding:after{width:145px;height:145px;bottom:16%;left:-92px;background:rgba(255,255,255,.5)}
+.onboarding-step-2:before{background:rgba(255,255,255,.72)}
+.onboarding-step-3:after{background:rgba(255,255,255,.68)}
+.onboarding-top,.onboarding-content,.onboarding-note{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.onboarding{transition:none}}
