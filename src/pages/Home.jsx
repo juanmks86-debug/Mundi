@@ -131,7 +131,7 @@ export default function Home() {
    });
    if(!notes.length)audio.close().catch(()=>{});
    window.setTimeout(()=>{if(audio.state!=='closed')audio.close().catch(()=>{})},350);
-  }catch{}
+  }catch{ /* Los efectos de sonido son opcionales; se ignoran los bloqueos del navegador. */ }
  }
  function toggleFavorite(id){const removing=favorites.includes(id);playFavoriteSound(!removing);setFavorites(old=>removing?old.filter(x=>x!==id):[...old,id]);setFavoriteNotice(removing?'Eliminado de favoritos':'Agregado a favoritos');window.clearTimeout(window.__mundiFavoriteToast);window.__mundiFavoriteToast=window.setTimeout(()=>setFavoriteNotice(''),1900)}
  function playNavSound(){
@@ -153,7 +153,7 @@ export default function Home() {
    oscillator.start(now);
    oscillator.stop(now+0.11);
    oscillator.onended=()=>audio.close().catch(()=>{});
-  }catch{}
+  }catch{ /* Los efectos de sonido son opcionales; se ignoran los bloqueos del navegador. */ }
  }
  function selectNav(label){playNavSound();setNotice('');setActive(label);setQuery('');setCategory('Todos');window.scrollTo({top:0,behavior:'smooth'});if(label==='Perfil'&&!user)navigate('/login')}
  const visibleRestaurants=showAll?filtered:filtered.slice(0,6)
@@ -166,7 +166,7 @@ export default function Home() {
   <main className={active==='Mapa'?'discovery-main map-discovery-main':'discovery-main'}>
    {active==='Inicio'&&<section className="mundi-home">
     <div className="mundi-home-top">
-     <div className="mundi-topline"><div className="mundi-location"><span className="mundi-location-icon"><MapPin size={18}/></span><span className="mundi-location-copy"><small>ESTÁS EXPLORANDO</small><select className="mundi-city-select" aria-label="Elegir ciudad" value={selectedCity} onChange={e=>{setSelectedCity(e.target.value);try{localStorage.setItem('mundi-selected-city',e.target.value)}catch{}}}>{cities.map(city=><option key={city} value={city}>{city}, Jujuy</option>)}</select></span><ChevronRight className="mundi-location-chevron" size={16}/></div><div className="mundi-top-actions"><button className="mundi-notification-button" aria-label="Notificaciones" onClick={()=>setNotice('No tenés notificaciones nuevas en esta demo.')}><Bell size={20}/><i aria-hidden="true"/></button><button className="mundi-cart-button" aria-label={cartCount?`Carrito, ${cartCount} productos`:"Carrito"} onClick={()=>selectNav('Carrito')}><ShoppingCart size={20}/>{cartCount>0&&<span className="mundi-cart-count" aria-hidden="true">{cartCount>99?'99+':cartCount}</span>}</button></div></div>
+     <div className="mundi-topline"><div className="mundi-location"><span className="mundi-location-icon"><MapPin size={18}/></span><span className="mundi-location-copy"><small>ESTÁS EXPLORANDO</small><select className="mundi-city-select" aria-label="Elegir ciudad" value={selectedCity} onChange={e=>{setSelectedCity(e.target.value);try{localStorage.setItem('mundi-selected-city',e.target.value)}catch{ /* Los efectos de sonido son opcionales; se ignoran los bloqueos del navegador. */ }}}>{cities.map(city=><option key={city} value={city}>{city}, Jujuy</option>)}</select></span><ChevronRight className="mundi-location-chevron" size={16}/></div><div className="mundi-top-actions"><button className="mundi-notification-button" aria-label="Notificaciones" onClick={()=>setNotice('No tenés notificaciones nuevas en esta demo.')}><Bell size={20}/><i aria-hidden="true"/></button><button className="mundi-cart-button" aria-label={cartCount?`Carrito, ${cartCount} productos`:"Carrito"} onClick={()=>selectNav('Carrito')}><ShoppingCart size={20}/>{cartCount>0&&<span className="mundi-cart-count" aria-hidden="true">{cartCount>99?'99+':cartCount}</span>}</button></div></div>
      <div className="mundi-searchbar"><Search size={21}/><input aria-label="Buscar locales y productos" placeholder="Busca locales y productos" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')document.getElementById('smart-results')?.scrollIntoView({behavior:'smooth',block:'center'})}}/>{query&&<button className="mundi-search-clear" type="button" aria-label="Borrar búsqueda" onClick={()=>setQuery('')}><X size={17}/></button>}</div>
      <div className="mundi-promo-hero"><img className="left" src={photo('photo-1568901346375-23c9450c58cd',500)} alt="Hamburguesa"/><div><b>MUNDI</b><span>Cada compra suma</span><strong>GANÁ COMIDA<em>GRATIS</em></strong><button onClick={()=>document.getElementById('mundi-hot')?.scrollIntoView({behavior:'smooth'})}>Comprar ahora <ChevronRight size={14}/></button></div><mark>Hasta<b>35%</b>OFF</mark><img className="right" src={photo('photo-1626082927389-6cd097cdc6ec',500)} alt="Pollo crocante"/><small>Promo demo</small></div>
     </div><SmartSearch query={query} products={products} onOpen={setOpenId}/>
