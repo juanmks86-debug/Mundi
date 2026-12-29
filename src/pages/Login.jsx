@@ -147,7 +147,7 @@ export default function Login() {
   {entering && <div className="mundi-entry-screen" role="status" aria-live="polite">
     <div className="mundi-entry-content">
       <div className="mundi-entry-logo">mundi<span>.</span></div>
-      <div className={"mundi-entry-animation" + (animationReady ? " is-ready" : "")} ref={animationContainer} aria-label="Animación gastronómica de MUNDI">{(!animationReady || animationFailed) && <span className="mundi-entry-fallback" aria-hidden="true">🍔　🍟　🥞</span>}</div>
+      <div className={"mundi-entry-animation" + (animationReady ? " is-ready" : "")} ref={animationContainer} aria-label="Animación gastronómica de MUNDI">{(!animationReady || animationFailed) && <span className="mundi-entry-fallback" aria-hidden="true">🍔 🍟 🥞</span>}</div>
       <p className="mundi-entry-kicker">TU MUNDO GASTRONÓMICO</p>
       <h1>¡Qué bueno tenerte de vuelta!</h1>
       <p className="mundi-entry-message">Estamos preparando algo rico para vos...</p>
