@@ -24,8 +24,8 @@ export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onP
 export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSettings, onAction }) {
   return <>
     <div className="acc-cover"><span aria-hidden="true">🥤 🍟 🍔 🍕 🧃</span>
-      <button className="acc-support" onClick={onHelp}><Headphones size={18} /> Soporte</button>
-      <div><button aria-label="Editar perfil" onClick={onEdit}><Pencil size={20} /></button><button aria-label="Configuración" onClick={onSettings}><Settings size={20} /></button></div>
+      <button className="acc-support" onClick={onHelp}><Headphones className="acc-support-icon" size={18} /> Soporte</button>
+      <div><button className="acc-tool-button acc-edit-button" aria-label="Editar perfil" onClick={onEdit}><Pencil size={20} /></button><button className="acc-tool-button acc-settings-button" aria-label="Configuración" onClick={onSettings}><Settings size={20} /></button></div>
     </div>
     <div className="acc-page acc-profile">
       <div className="acc-avatar">{name.charAt(0).toUpperCase()}</div>
