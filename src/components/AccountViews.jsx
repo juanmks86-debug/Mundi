@@ -22,6 +22,22 @@ export function CartView({ items, total, onOpen, onRemove, onBack, onOffers, onP
 }
 
 export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSettings, onAction }) {
+  const savingsBalance = readSavings().balance
+  const [animatedSavings, setAnimatedSavings] = useState(0)
+  useEffect(() => {
+    let frame
+    const startedAt = performance.now()
+    const duration = 1400
+    const animate = now => {
+      const progress = Math.min((now - startedAt) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 4)
+      setAnimatedSavings(Math.round(savingsBalance * eased))
+      if (progress < 1) frame = requestAnimationFrame(animate)
+    }
+    frame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frame)
+  }, [savingsBalance])
+  const formattedSavings = new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(animatedSavings)
   return <>
     <div className="acc-cover"><span aria-hidden="true">🥤 🍟 🍔 🍕 🧃</span>
       <button className="acc-support" onClick={onHelp}><Headphones className="acc-support-icon" size={18} /> Soporte</button>
@@ -31,7 +47,7 @@ export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSe
       <div className="acc-avatar"><span>{name.charAt(0).toUpperCase()}</span><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil de demostración" onError={e=>{e.currentTarget.style.display='none'}}/><small>DEMO</small></div>
       <h1>{name}</h1><p>@{handle}</p>{bio && <p>{bio}</p>}
       <div className="acc-follow"><span><b>128</b> Seguidos</span><span><b>346</b> Seguidores</span></div><small className="acc-follow-demo">Cifras ilustrativas · DEMO</small>
-      <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong>{new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(readSavings().balance)}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
+      <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong className="acc-savings-counter" aria-live="off">{formattedSavings}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
       <div className="acc-actions">{[['🛒', 'Compras'], ['⭐', 'Calificaciones'], ['🎁', 'Premios']].map(([icon, label]) =>
         <button key={label} onClick={() => onAction(label)}><i>{icon}</i>{label}</button>)}</div>
     </div>
