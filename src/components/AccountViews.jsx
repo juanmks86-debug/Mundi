@@ -31,13 +31,66 @@ export function ProfileView({ name, handle, bio, following, onHelp, onEdit, onSe
       <div className="acc-avatar">{name.charAt(0).toUpperCase()}</div>
       <h1>{name}</h1><p>@{handle}</p>{bio && <p>{bio}</p>}
       <div className="acc-follow"><span><b>{following}</b> Seguidos</span><span><b>0</b> Seguidores</span></div>
-      <div className="acc-savings"><div><small>DINERO AHORRADO</small><strong>$0</strong><span>¡Empezá a ahorrar!</span></div><i aria-hidden="true">🐷</i></div>
+      <button type="button" className="acc-savings" onClick={() => onAction('Ahorros')} aria-label="Ver y registrar ahorros"><div><small>SALDO DE AHORRO</small><strong>{new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(readSavings().balance)}</strong><span>¡Seguí sumando ahorros!</span></div><i aria-hidden="true">🐷</i></button>
       <div className="acc-actions">{[['🛒', 'Compras'], ['⭐', 'Calificaciones'], ['🎁', 'Premios']].map(([icon, label]) =>
         <button key={label} onClick={() => onAction(label)}><i>{icon}</i>{label}</button>)}</div>
     </div>
   </>
 }
 
+
+function readSavings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('mundi-profile-savings') || 'null')
+    if (saved && typeof saved.balance === 'number' && Array.isArray(saved.entries)) return saved
+  } catch {}
+  return { balance: 100000, entries: [{ id: 'initial', amount: 100000, type: 'initial', date: new Date().toLocaleDateString('es-AR'), note: 'Saldo inicial de demostración' }] }
+}
+
+function SavingsView({ onBack }) {
+  const [savings, setSavings] = useState(readSavings)
+  const [amount, setAmount] = useState('')
+  const [note, setNote] = useState('')
+  const [displayBalance, setDisplayBalance] = useState(savings.balance)
+  useEffect(() => { localStorage.setItem('mundi-profile-savings', JSON.stringify(savings)) }, [savings])
+  useEffect(() => {
+    let frame
+    const start = performance.now()
+    const from = displayBalance
+    const to = savings.balance
+    const tick = now => {
+      const progress = Math.min((now - start) / 650, 1)
+      setDisplayBalance(Math.round(from + (to - from) * (1 - Math.pow(1 - progress, 3))))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [savings.balance])
+  const money = value => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(value)
+  return <section className="acc-page acc-subpage">
+    <Back onClick={onBack} />
+    <div className="acc-subpage-heading"><span className="acc-section-icon rewards">🐷</span><div><small>MI CUENTA</small><h1>Mis ahorros</h1></div></div>
+    <div className="acc-savings-detail"><small>SALDO DE AHORRO</small><strong key={savings.balance}>{money(displayBalance)}</strong><span>Tu progreso personal en MUNDI</span></div>
+    <div className="acc-section-intro"><strong>Registrar un nuevo ahorro</strong><p>Sumá el importe que quieras llevar en tu contador.</p></div>
+    <form className="acc-review-form" onSubmit={e => {
+      e.preventDefault()
+      const value = Math.round(Number(amount))
+      if (!Number.isFinite(value) || value <= 0) return
+      setSavings(current => ({ balance: current.balance + value, entries: [{ id: Date.now(), amount: value, type: 'deposit', date: new Date().toLocaleDateString('es-AR'), note: note.trim() || 'Ahorro registrado' }, ...current.entries] }))
+      setAmount(''); setNote('')
+    }}>
+      <label htmlFor="acc-saving-amount">Importe en pesos</label>
+      <input id="acc-saving-amount" type="number" min="1" step="1" value={amount} onChange={e => setAmount(e.target.value)} placeholder="Ej. 5000" required />
+      <label htmlFor="acc-saving-note">Descripción (opcional)</label>
+      <input id="acc-saving-note" value={note} onChange={e => setNote(e.target.value)} maxLength={70} placeholder="Ej. Ahorro de la semana" />
+      <button className="acc-review-submit" type="submit">＋ Agregar ahorro</button>
+    </form>
+    <div className="acc-review-list"><h2>Historial <span>{savings.entries.length}</span></h2>
+      {savings.entries.map(entry => <article className="acc-review-card" key={entry.id}><div><strong>{entry.note}</strong><small>{entry.date}</small></div><p className="acc-saving-entry">{entry.type === 'initial' ? 'Saldo inicial' : '+' + money(entry.amount)}</p></article>)}
+    </div>
+    <small className="acc-demo-note">Saldo ilustrativo de demostración. No es dinero disponible, no permite retiros y no está vinculado a una cuenta bancaria ni a Mercado Pago.</small>
+  </section>
+}
 
 export function ProfileSectionView({ section, onBack }) {
   const [reviews, setReviews] = useState(() => {
@@ -47,6 +100,7 @@ export function ProfileSectionView({ section, onBack }) {
   const [comment, setComment] = useState('')
   const [rating, setRating] = useState(5)
   useEffect(() => { localStorage.setItem('mundi-profile-reviews', JSON.stringify(reviews)) }, [reviews])
+  if (section === 'Ahorros') return <SavingsView onBack={onBack} />
   const isPurchases = section === 'Compras'
   const isReviews = section === 'Calificaciones'
   return <section className="acc-page acc-subpage">
